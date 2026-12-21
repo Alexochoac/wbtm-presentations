@@ -1,9 +1,462 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=/intro-wbtm/">
-<script>window.location.replace("/intro-wbtm/");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WBTM — We Build To Multiply</title>
+<meta name="description" content="WBTM builds and runs sales systems and AI tools for companies whose owners still sell: qualified meetings, less manual work.">
+<link rel="icon" type="image/svg+xml" href="assets/wbtm-mark.svg">
+<script>
+  // Set the theme before the page paints, so it never flashes light first
+  try {
+    const t = localStorage.getItem('wbtm-theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Umami Analytics -->
+<script defer src="https://umami.wbtm.io/script.js"
+  data-website-id="2056a7e6-dbd6-4246-a205-4f89ffe8a37f"
+  data-domains="wbtm.io,www.wbtm.io"
+  data-api="https://umami.wbtm.io/api/collect"></script>
+
+<style>
+  /* Brand kit: brand/brand.md. Amber is never text on white: use Burnt Amber there. */
+  :root {
+    --black: #0A0A0A; --graphite: #1E1E1E; --amber: #F5A623; --burnt: #A35F00;
+    --steel: #5C5C5C; --snow: #F4F4F2; --white: #FFFFFF;
+    --radius: 6px; --max: 1120px;
+    --head: 'Archivo', 'Inter', system-ui, sans-serif;
+    --body: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font-family: var(--body); color: var(--black); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+
+  /* ── Header ── */
+  header { position: sticky; top: 0; z-index: 50; background: var(--black); color: var(--white); border-bottom: 1px solid #222; }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo svg { height: 36px; width: auto; display: block; }
+  .logo .eyes { cursor: default; transition: filter .3s; }
+  .logo svg:has(#eyes:hover) .eyes { filter: drop-shadow(0 0 4px var(--amber)); }
+  /* a slow turn: the tile shrinks away as the wolf grows in, both around the eyes */
+  .head-tile, .head-wolf { transform-box: view-box; transform-origin: 50px 50px; transition: opacity 1.6s ease-in-out, transform 1.6s ease-in-out; }
+  .head-wolf { opacity: 0; transform: scale(.7); }
+  html.logo-wolf .head-tile { opacity: 0; transform: scale(.7); }
+  html.logo-wolf .head-wolf { opacity: 1; transform: none; }
+  nav { margin-left: auto; margin-right: 16px; }
+  nav ul { display: flex; gap: 28px; list-style: none; align-items: center; }
+  nav a { text-decoration: none; font-size: 15px; color: #DDD; white-space: nowrap; }
+  nav a:hover { color: var(--amber); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--amber); color: var(--black) !important;
+         font-weight: 600; font-size: 15px; padding: 11px 22px; border-radius: var(--radius); text-decoration: none; border: 0; cursor: pointer; font-family: var(--body); }
+  .btn:hover { background: #FFB846; }
+  .btn.ghost { background: transparent; color: var(--white) !important; border: 1px solid #555; }
+  .btn.ghost:hover { border-color: var(--amber); }
+  .menu-toggle { display: none; background: none; border: 0; color: var(--white); font-size: 26px; cursor: pointer; }
+
+  /* ── Hero ── */
+  /* light theme: Snow hero, Burnt Amber accents; the dark theme turns it black */
+  .hero { background: var(--snow); color: var(--black); padding: 96px 0 104px; }
+  .label { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--burnt); margin-bottom: 14px; }
+  .dark .label { color: var(--amber); }
+  .hero h1 { font-size: clamp(40px, 6.5vw, 76px); max-width: 900px; margin-bottom: 24px; }
+  .hero h1 em { font-style: normal; color: var(--burnt); }
+  .hero p { font-size: clamp(17px, 2vw, 21px); color: var(--steel); max-width: 640px; margin-bottom: 40px; }
+  html.dark .hero { background: var(--black); color: var(--white); }
+  html.dark .hero h1 em { color: var(--amber); }
+  html.dark .hero p { color: #C8C8C8; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* ── Sections ── */
+  section { padding: 96px 0; }
+  section.snow { background: var(--snow); }
+  section.dark { background: var(--black); color: var(--white); }
+  h2 { font-size: clamp(30px, 4vw, 46px); margin-bottom: 16px; max-width: 760px; }
+  .lead { font-size: 18px; color: var(--steel); max-width: 680px; margin-bottom: 48px; }
+  .dark .lead { color: #BBB; }
+  .rule { width: 48px; height: 3px; background: var(--amber); margin-bottom: 22px; }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+  .step { border-top: 3px solid var(--black); padding-top: 18px; }
+  .step::before { counter-increment: step; content: "0" counter(step); font-family: var(--head); font-size: 15px; color: var(--burnt); display: block; margin-bottom: 8px; }
+  .step h3 { font-size: 22px; margin-bottom: 8px; }
+  .step p { color: var(--steel); font-size: 15px; }
+  .note { margin-top: 40px; padding: 20px 24px; background: var(--white); border-left: 3px solid var(--amber); border-radius: var(--radius); max-width: 760px; }
+  .snow .note { background: var(--white); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--white); border: 1px solid #E4E4E0; border-radius: var(--radius); padding: 30px 26px; display: flex; flex-direction: column; }
+  .card .tag { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 18px; background: var(--black); color: var(--amber); }
+  .card .tag.soon { background: var(--snow); color: var(--steel); }
+  .card h3 { font-size: 24px; margin-bottom: 10px; }
+  .card p { color: var(--steel); font-size: 15px; flex: 1; }
+  .card ul { margin: 14px 0 0 18px; color: var(--steel); font-size: 15px; }
+  .card a.more { margin-top: 20px; font-weight: 600; color: var(--burnt); text-decoration: none; }
+  .card a.more:hover { text-decoration: underline; }
+
+  .compare { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .compare th, .compare td { text-align: left; padding: 16px 14px; border-bottom: 1px solid #2A2A2A; }
+  .compare th { font-weight: 600; color: #999; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .compare td.us { color: var(--amber); font-weight: 600; }
+
+  .contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+  .contact .actions { margin-top: 8px; }
+  .contact-card { background: var(--graphite); border-radius: var(--radius); padding: 28px; }
+  .contact-card div { margin-bottom: 12px; color: #CCC; }
+  .contact-card strong { color: var(--white); display: block; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #999; }
+  .contact-card a { color: var(--white); text-decoration: none; font-size: 18px; }
+  .contact-card a:hover { color: var(--amber); }
+
+  footer { background: var(--black); color: #888; padding: 32px 0; border-top: 1px solid #222; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  footer a { color: #AAA; text-decoration: none; }
+  footer a:hover { color: var(--amber); }
+
+  .btn.outline { background: transparent; color: var(--black) !important; border: 1px solid #CCC; }
+  .btn.outline:hover { border-color: var(--burnt); }
+
+  /* ── Theme toggle ── */
+  .theme-toggle { background: none; border: 1px solid #444; color: #DDD; width: 38px; height: 38px; border-radius: 50%;
+                  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+  .theme-toggle:hover { border-color: var(--amber); color: var(--amber); }
+  .theme-toggle .sun { display: none; }
+  html.dark .theme-toggle .sun { display: block; }
+  html.dark .theme-toggle .moon { display: none; }
+  .head-right { display: flex; align-items: center; gap: 12px; }
+
+  /* ── Dark theme: amber may be text here (9.8:1 on black) ── */
+  html.dark body { background: var(--black); color: #F0F0F0; }
+  html.dark section.snow { background: #141414; }
+  html.dark section.dark { background: var(--graphite); }
+  html.dark .label { color: var(--amber); }
+  html.dark .lead { color: #B5B5B5; }
+  html.dark .step { border-top-color: #555; }
+  html.dark .step::before { color: var(--amber); }
+  html.dark .step p, html.dark .card p, html.dark .card ul { color: #A8A8A8; }
+  html.dark .note { background: var(--graphite); }
+  html.dark .card { background: var(--graphite); border-color: #2C2C2C; }
+  html.dark .card .tag.soon { background: #2C2C2C; color: #CCC; }
+  html.dark .card a.more { color: var(--amber); }
+  html.dark .compare th, html.dark .compare td { border-bottom-color: #333; }
+  html.dark .contact-card { background: #141414; border: 1px solid #2C2C2C; }
+  html.dark .btn.outline { color: #F0F0F0 !important; border-color: #555; }
+  html.dark .btn.outline:hover { border-color: var(--amber); }
+
+  /* ── The wolf (hidden reveal) ── */
+  /* The wolf plays in the page background: white wolf in the light theme,
+     black wolf in the dark one. While it is on, sections turn see-through. */
+  html { background: var(--white); }
+  html.dark { background: var(--black); }
+  .wolf { position: fixed; inset: 0; z-index: -1; opacity: 0; transition: opacity 3s ease-in-out; /* slow fade out */ pointer-events: none; }
+  .wolf video, .wolf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; transition: opacity 1s; }
+  .wolf img { opacity: 0; }
+  .wolf.still img { opacity: 1; }
+  .wolf.still video { opacity: 0; }
+  html.wolf-on .wolf { opacity: 1; transition-duration: 1.2s; } /* quicker fade in */
+  html.wolf-on body { background: transparent; }
+  main section, .hero, body { transition: background-color 3s ease-in-out, color 3s ease-in-out; }
+  html.wolf-on main section, html.wolf-on .hero, html.wolf-on body { transition-duration: 1.2s; }
+
+  /* light theme + wolf: the hero turns light so it sits on the white wolf */
+  html.wolf-on:not(.dark) .hero { background: rgba(255,255,255,.35); color: var(--black); }
+  html.wolf-on:not(.dark) .hero p { color: #333; }
+  html.wolf-on:not(.dark) .hero .label, html.wolf-on:not(.dark) .hero h1 em { color: var(--burnt); }
+  html.wolf-on:not(.dark) .hero .btn.ghost { color: var(--black) !important; border-color: #888; }
+  html.wolf-on:not(.dark) main section { background: rgba(255,255,255,.78); }
+  html.wolf-on:not(.dark) main section.snow { background: rgba(244,244,242,.8); }
+  html.wolf-on:not(.dark) main section.dark { background: rgba(10,10,10,.82); }
+  /* dark theme + wolf */
+  html.wolf-on.dark .hero { background: rgba(10,10,10,.3); }
+  html.wolf-on.dark main section { background: rgba(10,10,10,.72); }
+  html.wolf-on.dark main section.snow { background: rgba(20,20,20,.76); }
+  html.wolf-on.dark main section.dark { background: rgba(30,30,30,.8); }
+
+  /* ── Phones ── */
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .cards { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
+  }
+  /* Menu folds into the ☰ button before its items would wrap */
+  @media (max-width: 960px) {
+    .menu-toggle { display: block; }
+    nav { display: none; position: absolute; top: 64px; left: 0; right: 0; margin: 0; background: var(--black); border-bottom: 1px solid #222; }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 24px 20px; }
+    nav li { width: 100%; }
+    nav a { display: block; padding: 12px 0; font-size: 17px; }
+    nav .btn { margin-top: 8px; display: inline-flex; }
+  }
+  @media (max-width: 760px) {
+    .hero { padding: 64px 0 72px; }
+    section { padding: 64px 0; }
+    .steps { grid-template-columns: 1fr; }
+    .compare { font-size: 14px; }
+    .compare th, .compare td { padding: 12px 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
-<body></body>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="WBTM — We Build To Multiply">
+      <!-- wbtm-logo-on-dark.svg, inline so the eyes can be clicked -->
+      <svg viewBox="0 0 334 100" xmlns="http://www.w3.org/2000/svg" role="img"><title>WBTM — We Build To Multiply</title>
+        <g class="head-tile">
+          <path fill="#1E1E1E" d="M18 0H82A18 18 0 0 1 100 18V82A18 18 0 0 1 82 100H18A18 18 0 0 1 0 82V18A18 18 0 0 1 18 0Z"/>
+          <path class="eyes" fill="#F5A623" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/>
+        </g>
+        <!-- wbtm-wolf-on-dark.svg: the tile slowly turns into the wolf for 3 s when the wolf wakes -->
+        <g class="head-wolf"><g transform="translate(3.8 0) scale(0.77)">
+          <path fill="#FFFFFF" d="M10 0L38 34L60 28L82 34L110 0L116 62L92 96L60 128L28 96L4 62Z"/><path fill="#D6D6D6" d="M14 10L34 36L18 44Z M106 10L86 36L102 44Z"/><path fill="#F0F0F0" d="M38 34L60 28L82 34L60 70Z"/><path fill="#E2E2E2" d="M82 34L116 62L92 96L60 70Z"/><path fill="#D9D9D9" d="M60 70L60 128L28 96Z"/><path fill="#C8C8C8" d="M60 70L92 96L60 128Z"/><path fill="#0A0A0A" d="M52 110H68L60 121Z"/><path class="eyes" fill="#F5A623" d="M28 56L50 63L42 69Z M92 56L70 63L78 69Z"/>
+        </g></g>
+        <!-- invisible click area over the eyes band: the eyes alone are too small to hit -->
+        <rect id="eyes" x="4" y="34" width="92" height="32" fill="transparent" style="cursor:default"/>
+        <path fill="#FFFFFF" fill-rule="evenodd" transform="translate(124 25) scale(0.8333)" d="M0 0H13L22 40L32 6H44L54 40L63 0H76L61 60H48L38 24L28 60H15Z M84 0H120L128 8V24L122 30L130 37V52L122 60H84Z M97 11H114L116 13V21L114 24H97Z M97 35H115L117 38V46L114 49H97Z M138 0H184V13H168V60H154V13H138Z M192 60V0H206L222 26L238 0H252V60H239V24L226 44H218L205 24V60Z"/>
+      </svg>
+    </a>
+    <nav id="nav">
+      <ul>
+        <li><a href="intro-wbtm/index.html" data-umami-event="intro-opened" data-umami-event-from="nav-about">About</a></li>
+        <li><a href="#sales-system">Sales system</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#how">How we work</a></li>
+        <li><a href="#why">Why WBTM</a></li>
+        <li><a class="btn" href="#contact" data-umami-event="cta-clicked" data-umami-event-action="nav-lets-talk">Let's talk</a></li>
+      </ul>
+    </nav>
+    <div class="head-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch light or dark theme">
+        <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="label">We Build To Multiply</div>
+      <h1>More qualified meetings. <em>Less manual work.</em></h1>
+      <p>WBTM builds and runs sales systems and AI tools for companies whose owners still sell. We do the prospecting work. You get the meetings.</p>
+      <div class="actions">
+        <a class="btn" href="#contact" data-umami-event="cta-clicked" data-umami-event-action="hero-lets-talk">Let's talk</a>
+        <a class="btn outline" href="#sales-system">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sales-system">
+    <div class="wrap">
+      <div class="rule"></div>
+      <div class="label">Our core offer</div>
+      <h2>A sales system, built and run for you</h2>
+      <p class="lead">From an empty list to a booked meeting. We set it up around your ideal customer, then keep it running and improving.</p>
+      <div class="steps">
+        <div class="step"><h3>Find</h3><p>We find companies that fit your ideal customer: by region, industry and size.</p></div>
+        <div class="step"><h3>Score</h3><p>Each company is scored against your criteria, with the evidence from its own website. A person reviews the rule.</p></div>
+        <div class="step"><h3>Reach</h3><p>We find the right person and send a short, personal email sequence from your own address.</p></div>
+        <div class="step"><h3>Meet</h3><p>Replies come to you. The goal of every sequence is one thing: a booked meeting.</p></div>
+      </div>
+      <div class="note"><strong>Checks always on.</strong> Before any email goes out, the system checks your CRM, so an existing customer or a duplicate never gets a cold email from you.</div>
+    </div>
+  </section>
+
+  <section class="snow" id="products">
+    <div class="wrap">
+      <div class="rule"></div>
+      <div class="label">Products</div>
+      <h2>Tools that multiply what your team does</h2>
+      <p class="lead">Built from real client work, and offered again where they fit.</p>
+      <div class="cards">
+        <div class="card" data-umami-event="product-card-viewed" data-umami-event-product="put-a-presentation">
+          <span class="tag">Live</span>
+          <h3>Put-A-Presentation</h3>
+          <p>Your sales team builds customer presentations from a shared slide library, translates them, publishes each as a web page, and sees who viewed what.</p>
+          <a class="more" href="https://put-a-presentation.wbtm.io" target="_blank" rel="noopener" data-umami-event="product-link" data-umami-event-product="put-a-presentation">Try the live demo →</a>
+        </div>
+        <div class="card" data-umami-event="product-card-viewed" data-umami-event-product="one-assistant-per-role">
+          <span class="tag soon">New</span>
+          <h3>One Assistant per Role</h3>
+          <p>We set up an AI assistant for each job role in your company: it knows the role's tasks and connects to your systems, so people just talk to it. You keep it; it runs on your own AI tool.</p>
+          <a class="more" href="#contact" data-umami-event="cta-clicked" data-umami-event-action="assistant-ask">Ask about it →</a>
+        </div>
+        <div class="card" data-umami-event="product-card-viewed" data-umami-event-product="automations-agents">
+          <span class="tag">Services</span>
+          <h3>Automations &amp; AI agents</h3>
+          <p>Smaller jobs that remove manual work:</p>
+          <ul>
+            <li>Workflows that connect your tools</li>
+            <li>AI agents for research, writing and screening</li>
+            <li>Documentation agents that explain your systems</li>
+            <li>Social media scheduling and outreach</li>
+          </ul>
+          <a class="more" href="#contact" data-umami-event="cta-clicked" data-umami-event-action="services-ask">Tell us the job →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="rule"></div>
+      <div class="label">How we work</div>
+      <h2>Three steps, no long project</h2>
+      <p class="lead">You stay focused on selling. We take the set-up and the running.</p>
+      <div class="steps" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="step"><h3>Talk</h3><p>A short call: who you sell to, what you use today, what a good meeting looks like.</p></div>
+        <div class="step"><h3>Build</h3><p>We build on the tools you already have where we can, and show you each step before it goes live.</p></div>
+        <div class="step"><h3>Run &amp; improve</h3><p>We run it, read the results with you, and sharpen the targeting as replies come in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" id="why">
+    <div class="wrap">
+      <div class="rule"></div>
+      <div class="label">Why WBTM</div>
+      <h2>The work done for you, at a price a small firm can pay</h2>
+      <p class="lead">Lead tools leave the work to you. Agencies charge for a whole team. We sit in between.</p>
+      <table class="compare">
+        <thead><tr><th></th><th>Lead tools</th><th>Agencies</th><th>WBTM</th></tr></thead>
+        <tbody>
+          <tr><td>Who does the work</td><td>You</td><td>The agency</td><td class="us">We do</td></tr>
+          <tr><td>CRM and customer check</td><td>If you set it up</td><td>Varies</td><td class="us">Always on</td></tr>
+          <tr><td>Fits an owner who sells, with no time</td><td>No</td><td>Too costly</td><td class="us">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <div class="rule"></div>
+        <div class="label">Contact</div>
+        <h2>Ready to multiply your results?</h2>
+        <p class="lead">Tell us where you are today. We'll tell you honestly whether a system like this fits.</p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/352691345342?text=Hi%2C%20I%20saw%20wbtm.io%20and%20I%27d%20like%20to%20learn%20more."
+             target="_blank" rel="noopener" data-umami-event="cta-clicked" data-umami-event-action="lets-talk-whatsapp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <a class="btn outline" href="mailto:alex@wbtm.io" data-umami-event="cta-clicked" data-umami-event-action="email">alex@wbtm.io</a>
+        </div>
+      </div>
+      <div class="contact-card" style="color:#fff">
+        <div><strong>Email</strong><a href="mailto:alex@wbtm.io">alex@wbtm.io</a></div>
+        <div><strong>Web</strong><a href="https://wbtm.io">wbtm.io</a></div>
+        <div style="margin:0"><strong>Short intro</strong><a href="intro-wbtm/index.html" data-umami-event="intro-opened">The 1-minute presentation →</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> WBTM — We Build To Multiply.</span>
+    <span><a href="intro-wbtm/index.html">Intro presentation</a> · <a href="mailto:alex@wbtm.io">alex@wbtm.io</a></span>
+  </div>
+</footer>
+
+<!-- The wolf: wakes in the page background when the logo's eyes are clicked, or once per visit after 60 s -->
+<div class="wolf" id="wolf" aria-hidden="true">
+  <video id="wolfVideo" muted playsinline preload="none"></video>
+  <img id="wolfStill" alt="">
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Theme: the visitor's choice wins; otherwise follow the device setting (applied early in <head>)
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('wbtm-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  if (window.umami) umami.track('theme-switched', { to: dark ? 'dark' : 'light' });
+});
+
+// Phone menu
+const nav = document.getElementById('nav'), toggle = document.getElementById('menuToggle');
+toggle.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+});
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+// The wolf, in the page background. The video only downloads when it plays.
+const root = document.documentElement;
+const wolf = document.getElementById('wolf'), video = document.getElementById('wolfVideo'), still = document.getElementById('wolfStill');
+const WOLF = {
+  light: { video: 'assets/WBTM%20wolf-moving.mp4',       still: 'assets/logo-orange-whitebackground.png' },
+  dark:  { video: 'assets/WBTM%20wolf-moving%20black.mp4', still: 'assets/logo-orange-blackbackground.png' }
+};
+let wolfShown = false;
+
+function playWolf() {
+  const m = WOLF[root.classList.contains('dark') ? 'dark' : 'light'];
+  wolf.classList.remove('still');
+  still.src = m.still;
+  if (video.getAttribute('src') !== m.video) video.src = m.video;
+  video.currentTime = 0;
+  video.play().catch(() => wolf.classList.add('still'));
+}
+function wakeWolf(how) {
+  if (root.classList.contains('wolf-on')) return;
+  wolfShown = true;
+  try { sessionStorage.setItem('wbtm-wolf', '1'); } catch (e) {}
+  root.classList.add('wolf-on');
+  playWolf();
+  // header logo turns into the wolf (1.6 s) and holds 3 s; then logo and background wolf go back together
+  root.classList.add('logo-wolf');
+  clearTimeout(wakeWolf.logoTimer);
+  wakeWolf.logoTimer = setTimeout(sleepWolf, 1600 + 3000);
+  if (window.umami) umami.track('wolf-revealed', { trigger: how });
+}
+function sleepWolf() {
+  root.classList.remove('wolf-on', 'logo-wolf');
+  clearTimeout(wakeWolf.logoTimer);
+  setTimeout(() => video.pause(), 3000);
+}
+video.addEventListener('ended', () => wolf.classList.add('still'));
+// Switching theme while the wolf is awake swaps to the other wolf
+document.getElementById('themeToggle').addEventListener('click', () => { if (root.classList.contains('wolf-on')) playWolf(); });
+
+// Trigger 1: the eyes (a second click puts the wolf back to sleep)
+document.getElementById('eyes').addEventListener('click', e => {
+  e.preventDefault(); e.stopPropagation();
+  root.classList.contains('wolf-on') ? sleepWolf() : wakeWolf('eyes');
+});
+
+// Trigger 2: once per visit, after 60 s of the page being in view. Skipped when
+// the visitor has asked their device for less motion.
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seenAlready = false;
+try { seenAlready = sessionStorage.getItem('wbtm-wolf') === '1'; } catch (e) {}
+if (!calm && !seenAlready) {
+  let visibleMs = 0, last = Date.now();
+  const tick = setInterval(() => {
+    const now = Date.now();
+    if (document.visibilityState === 'visible') visibleMs += now - last;
+    last = now;
+    if (wolfShown) return clearInterval(tick);
+    if (visibleMs >= 60000) { clearInterval(tick); wakeWolf('timer'); }
+  }, 1000);
+}
+</script>
+</body>
 </html>

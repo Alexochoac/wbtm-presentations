@@ -3,539 +3,359 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>We Buildt To Multiply</title>
+<title>WBTM — We Build To Multiply</title>
+<meta name="description" content="A one-minute introduction to WBTM: sales systems and AI tools, built and run for you.">
+<link rel="icon" type="image/svg+xml" href="../assets/wbtm-mark.svg">
+<script>
+  // Same theme as the homepage: the visitor's choice, else the device setting
+  try {
+    const t = localStorage.getItem('wbtm-theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+  } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
 <!-- Umami Analytics -->
 <script defer src="https://umami.wbtm.io/script.js"
   data-website-id="2056a7e6-dbd6-4246-a205-4f89ffe8a37f"
-  data-domains="alexochoac.github.io"
+  data-domains="wbtm.io,www.wbtm.io"
   data-api="https://umami.wbtm.io/api/collect"></script>
 
 <style>
-  /* ── Theme Variables ── */
+  /* Brand kit: brand/brand.md. Amber is never text on white: Burnt Amber there. */
   :root {
-    --accent:           #F5A623;
-    --accent-2:         #E8901A;
-    --accent-dim:       rgba(245,166,35,.12);
-    --bg:               #ffffff;
-    --bg-card:          rgba(0,0,0,.04);
-    --text:             #0a0a0a;
-    --text-muted:       rgba(0,0,0,.45);
-    --border:           rgba(0,0,0,.08);
-    --radius:           16px;
-    --font:             'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    /* CTA video slide text — swapped in dark mode */
-    --cta-title-color:    #0a0a0a;
-    --cta-sub-color:      rgba(0,0,0,.5);
-    --cta-tagline-color:  rgba(0,0,0,.3);
+    --black: #0A0A0A; --graphite: #1E1E1E; --amber: #F5A623; --burnt: #A35F00;
+    --steel: #5C5C5C; --snow: #F4F4F2; --white: #FFFFFF;
+    --bg: var(--white); --text: var(--black); --muted: var(--steel); --accent-text: var(--burnt);
+    --card: var(--snow); --line: #E2E2DE; --ui: rgba(0,0,0,.06); --ui-line: rgba(0,0,0,.12);
+    --head: 'Archivo', 'Inter', system-ui, sans-serif;
+    --body: 'Inter', system-ui, -apple-system, sans-serif;
   }
-
+  html.dark {
+    --bg: var(--black); --text: #F0F0F0; --muted: #A8A8A8; --accent-text: var(--amber);
+    --card: var(--graphite); --line: #2C2C2C; --ui: rgba(255,255,255,.07); --ui-line: rgba(255,255,255,.14);
+  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    font-family: var(--font);
-    background: #fff;
-    color: var(--text);
-    height: 100vh;
-    overflow: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
+  html, body { height: 100%; }
+  body { font-family: var(--body); background: var(--bg); color: var(--text); overflow: hidden; -webkit-font-smoothing: antialiased; transition: background .3s, color .3s; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.08; letter-spacing: -.01em; }
 
   /* ── Slides ── */
-  .slides-container { width: 100vw; height: 100vh; position: relative; }
-  .slide {
-    display: none; width: 100%; height: 100vh;
-    align-items: center; justify-content: center;
-    flex-direction: column; text-align: center;
-    padding: clamp(40px, 8vh, 80px) clamp(24px, 8vw, 120px);
-    position: absolute; top: 0; left: 0;
-  }
+  .slide { display: none; position: absolute; inset: 0; height: 100vh; height: 100dvh;
+           flex-direction: column; align-items: center; justify-content: center; text-align: center;
+           padding: 72px clamp(24px, 8vw, 120px); overflow-y: auto; }
   .slide.active { display: flex; }
-  .slide-content {
-    max-width: 900px; width: 100%;
-    opacity: 0; transform: translateY(24px);
-    animation: fadeUp .8s cubic-bezier(.16,1,.3,1) .2s forwards;
-  }
-  @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .content { max-width: 980px; width: 100%; opacity: 0; transform: translateY(20px); animation: up .7s cubic-bezier(.16,1,.3,1) .15s forwards; position: relative; z-index: 2; }
+  @keyframes up { to { opacity: 1; transform: none; } }
+  .label { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 16px; }
+  .rule { width: 48px; height: 3px; background: var(--amber); margin: 0 auto 20px; }
+  h1 { font-size: clamp(40px, 7vw, 84px); margin-bottom: 22px; }
+  h2 { font-size: clamp(30px, 4.5vw, 54px); margin-bottom: 14px; }
+  h1 em, h2 em { font-style: normal; color: var(--accent-text); }
+  .sub { font-size: clamp(16px, 2vw, 20px); color: var(--muted); max-width: 640px; margin: 0 auto 40px; line-height: 1.6; }
 
-  /* ── Wolf Opening Slide ── */
-  .slide.wolf-opening {
-    background: #ffffff;
-    padding: 0;
-    justify-content: center;
-    align-items: center;
-  }
-  /* Static image on opening slide */
-  .wolf-bg {
-    position: absolute; inset: 0;
-    background-image: url('../assets/logo-orange-whitebackground.png');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-position: center 35%;
-    opacity: .9;
-    z-index: 0;
-  }
-  /* White vignette at edges so text at bottom is readable */
-  .wolf-overlay {
-    position: absolute; inset: 0; z-index: 1;
-    background: radial-gradient(ellipse at center, transparent 30%, rgba(255,255,255,.55) 100%);
-  }
-  /* White fade at bottom for text area */
-  .wolf-overlay-bottom {
-    position: absolute; bottom: 0; left: 0; right: 0; height: 45%; z-index: 1;
-    background: linear-gradient(to top, rgba(255,255,255,.95) 0%, transparent 100%);
-  }
-  .wolf-content {
-    position: absolute; bottom: 72px; left: 0; right: 0;
-    display: flex; flex-direction: column; align-items: center;
-    padding: 0 40px; z-index: 2;
-  }
-  .wolf-badge {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: #0a0a0a; border: 1px solid rgba(245,166,35,.5);
-    border-radius: 100px; padding: 7px 18px;
-    font-size: 12px; font-weight: 700; letter-spacing: .1em;
-    text-transform: uppercase; color: #F5A623;
-    margin-bottom: 16px;
-  }
-  .wolf-badge::before {
-    content: ''; width: 6px; height: 6px; border-radius: 50%;
-    background: #F5A623; animation: pulse 2s ease-in-out infinite;
-  }
-  .wolf-title {
-    font-size: clamp(28px, 4vw, 52px); font-weight: 800;
-    letter-spacing: -.02em; line-height: 1.1;
-    color: #0a0a0a; margin-bottom: 10px;
-  }
-  .wolf-sub {
-    font-size: 14px; color: rgba(0,0,0,.4);
-    letter-spacing: .04em; font-weight: 500;
-  }
-  .click-hint {
-    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
-    font-size: 12px; color: rgba(0,0,0,.22); letter-spacing: .12em;
-    text-transform: uppercase; font-weight: 600; z-index: 2;
-    animation: blink 2.5s ease-in-out infinite;
-    white-space: nowrap;
-  }
+  /* opening */
+  /* At rest: the eyes (glow in at 0.3 s) sit just above the WBTM lettering, then the tagline.
+     Hovering the eyes (a tap on phones) slowly draws the wolf in lines behind the lettering;
+     moving away erases the lines again. */
+  /* the drawing area runs below the lettering (the wolf's chin); a negative margin pulls the tagline up into it */
+  .reveal { --rw: clamp(220px, 26vw, 300px); width: var(--rw); height: auto; margin-bottom: calc(var(--rw) * -0.19); display: inline-block; overflow: visible; cursor: default; }
+  .reveal .eyes { opacity: 0; animation: eyes 1s ease-out .3s forwards; }
+  .reveal .wordmark { fill: var(--text); stroke: var(--bg); stroke-width: 6; paint-order: stroke; opacity: 0; animation: piece 1.2s ease-in-out 1s forwards; }
+  /* erasing: quick, all lines together */
+  .reveal .lines path { stroke: var(--text); stroke-width: .7; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .85;
+                        transition: stroke-dashoffset .9s ease-in-out; }
+  /* drawing: slow, one line after another (about 3.5 s in all) */
+  .reveal.built .lines path { stroke-dashoffset: 0; transition-duration: 1.8s; }
+  .reveal.built .lines .l1 { transition-delay: .4s; } .reveal.built .lines .l2 { transition-delay: .8s; }
+  .reveal.built .lines .l3 { transition-delay: 1.2s; } .reveal.built .lines .l4 { transition-delay: 1.5s; }
+  .reveal.built .lines .l5 { transition-delay: 1.8s; }
+  .reveal:not(.built):hover .eyes { filter: drop-shadow(0 0 5px #F5A623); }
+  @keyframes eyes { 0% { opacity: 0; filter: drop-shadow(0 0 0 #F5A623); } 60% { opacity: 1; filter: drop-shadow(0 0 6px #F5A623); } 100% { opacity: 1; filter: none; } }
+  @keyframes piece { to { opacity: 1; } }
+  .tagline { font-family: var(--body); font-weight: 600; font-size: clamp(15px, 1.8vw, 18px); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 0; opacity: 0; animation: piece 1.2s ease-in-out 1.5s forwards; position: relative; }
+  .tagline span { background: var(--bg); padding: 0 10px; transition: background .3s; } /* the wolf's chin lines stop at the tagline */
+  @media (prefers-reduced-motion: reduce) { .reveal .eyes, .reveal .wordmark, .tagline { animation: none; opacity: 1; } .reveal .lines path { transition: none; } }
+  .hint { position: absolute; bottom: 64px; left: 0; right: 0; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); opacity: .7; animation: blink 2.5s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
 
-  /* ── Glow Orbs (wolf slide) ── */
-  .glow-orb {
-    position: absolute; border-radius: 50%;
-    filter: blur(120px); pointer-events: none; z-index: 0;
-    animation: float 12s ease-in-out infinite;
-  }
-  .glow-orb.a { width: 500px; height: 500px; background: radial-gradient(circle, rgba(245,166,35,.18) 0%, transparent 70%); right: -150px; bottom: -100px; }
-  .glow-orb.b { width: 350px; height: 350px; background: radial-gradient(circle, rgba(232,137,12,.12) 0%, transparent 70%); left: -120px; top: -80px; animation-delay: -6s; }
+  /* steps and cards */
+  .grid { display: grid; gap: 18px; text-align: left; }
+  .g4 { grid-template-columns: repeat(4, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); }
+  .step { border-top: 3px solid var(--text); padding-top: 16px; }
+  .step b { font-family: var(--head); color: var(--accent-text); font-size: 14px; display: block; margin-bottom: 6px; }
+  .step h3 { font-size: 22px; margin-bottom: 8px; }
+  .step p, .card p { color: var(--muted); font-size: 15px; line-height: 1.55; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 26px 22px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 14px; background: var(--black); color: var(--amber); }
+  html.dark .tag { background: #000; }
+  .card h3 { font-size: 22px; margin-bottom: 8px; }
+  .note { margin-top: 28px; font-size: 15px; color: var(--muted); }
+  .note strong { color: var(--text); }
 
-  /* ── Keyframes ── */
-  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(.8); } }
-  @keyframes blink { 0%,100% { opacity: .3; } 50% { opacity: .9; } }
+  table { width: 100%; border-collapse: collapse; text-align: left; font-size: 17px; }
+  th, td { padding: 16px 12px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  td.us { color: var(--accent-text); font-weight: 600; }
 
-  /* ── Light slides (1–3) ── */
-  .slide.light { background: #ffffff; color: #0a0a0a; }
+  /* closing slide: the wolf plays behind it */
+  .cta-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; z-index: 0; }
+  .cta-veil { position: absolute; inset: 0; z-index: 1; background: rgba(255,255,255,.62); }
+  html.dark .cta-veil { background: rgba(0,0,0,.45); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--amber); color: var(--black); font-weight: 600; font-size: 16px;
+         padding: 15px 30px; border-radius: 6px; text-decoration: none; font-family: var(--body); }
+  .btn:hover { background: #FFB846; }
+  .btn.outline { background: transparent; color: var(--text); border: 1px solid var(--ui-line); }
+  .btn.outline:hover { border-color: var(--amber); }
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .small { margin-top: 26px; font-size: 14px; color: var(--muted); }
+  .small a { color: var(--accent-text); text-decoration: none; font-weight: 600; }
 
-  /* ── Hero Slide (slide 1) ── */
-  .badge {
-    display: inline-block; font-size: 11px; letter-spacing: .18em;
-    text-transform: uppercase; color: var(--accent-2);
-    border: 1px solid rgba(245,166,35,.4); border-radius: 999px;
-    padding: 6px 16px; margin-bottom: 32px;
-  }
-  .hero-title {
-    font-size: clamp(40px, 7vw, 80px); font-weight: 800;
-    line-height: 1.05; margin-bottom: 24px;
-    color: #0a0a0a;
-    -webkit-text-fill-color: #0a0a0a;
-  }
-  .hero-title span {
-    background: linear-gradient(135deg, #F5A623 0%, #E8901A 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .hero-sub {
-    font-size: clamp(16px, 2.2vw, 22px); color: var(--text-muted);
-    font-weight: 400; max-width: 580px; margin: 0 auto 48px;
-    line-height: 1.6;
-  }
-  .hero-stat-row {
-    display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
-    margin-top: 16px;
-  }
-  .hero-stat { text-align: center; }
-  .hero-stat-num {
-    font-size: 32px; font-weight: 700;
-    background: linear-gradient(135deg, #F5A623, #E8901A);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .hero-stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  /* ── Navigation and controls ── */
+  .arrow { position: fixed; top: 50%; transform: translateY(-50%); z-index: 20; width: 44px; height: 44px; border-radius: 50%;
+           background: var(--ui); border: 1px solid var(--ui-line); color: var(--text); font-size: 18px; cursor: pointer; }
+  .arrow:hover { border-color: var(--amber); }
+  .arrow.prev { left: 18px; } .arrow.next { right: 18px; }
+  .arrow.hidden { opacity: 0; pointer-events: none; }
+  .dots { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 20; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ui-line); border: 0; cursor: pointer; padding: 0; }
+  .dot.active { background: var(--amber); }
+  .top { position: fixed; top: 16px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; z-index: 20; pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .home img { height: 30px; display: block; }
+  .home .on-dark { display: none; }
+  html.dark .home .on-light { display: none; }
+  html.dark .home .on-dark { display: block; }
+  .theme { width: 38px; height: 38px; border-radius: 50%; background: var(--ui); border: 1px solid var(--ui-line); color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .theme:hover { border-color: var(--amber); }
+  .theme .sun { display: none; } html.dark .theme .sun { display: block; } html.dark .theme .moon { display: none; }
 
-  /* ── Services Slide ── */
-  .section-label {
-    font-size: 12px; letter-spacing: .15em; text-transform: uppercase;
-    color: var(--accent-2); margin-bottom: 16px;
+  @media (max-width: 860px) {
+    .g4 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: 1fr; }
+    /* centred, but starts at the top when a slide is taller than the screen */
+    .slide { justify-content: safe center; padding: 80px 20px 90px; }
+    .arrow { display: none; }
+    table { font-size: 14px; } th, td { padding: 12px 6px; }
   }
-  .section-title {
-    font-size: clamp(28px, 4vw, 48px); font-weight: 700;
-    margin-bottom: 12px; line-height: 1.15;
-  }
-  .section-sub {
-    font-size: 16px; color: var(--text-muted); margin-bottom: 48px;
-  }
-  .cards-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-    text-align: left;
-  }
-  .service-card {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 28px 24px;
-    transition: border-color .3s;
-    cursor: default;
-  }
-  .service-card:hover { border-color: rgba(245,166,35,.4); }
-  .service-icon { font-size: 32px; margin-bottom: 16px; }
-  .service-name { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
-  .service-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-
-  /* ── CTA Video Slide ── */
-  .slide.cta-video {
-    background: #000;
-    padding: clamp(40px, 8vh, 80px) clamp(24px, 8vw, 120px);
-    color: #ffffff;
-  }
-  .cta-video-bg {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover; object-position: center;
-    z-index: 0; opacity: .55;
-  }
-  .cta-video-overlay {
-    position: absolute; inset: 0; z-index: 1;
-    background: rgba(255,255,255,.55);
-  }
-  .cta-video .slide-content { position: relative; z-index: 2; }
-  .cta-video .cta-title { color: var(--cta-title-color); -webkit-text-fill-color: var(--cta-title-color); }
-  .cta-video .cta-sub { color: var(--cta-sub-color); }
-  .cta-video .cta-tagline { color: var(--cta-tagline-color); }
-
-  /* ── CTA Slide ── */
-  .cta-title {
-    font-size: clamp(36px, 6vw, 68px); font-weight: 800;
-    line-height: 1.08; margin-bottom: 20px;
-  }
-  .cta-sub {
-    font-size: 18px; color: var(--text-muted); margin-bottom: 48px; line-height: 1.6;
-  }
-  .cta-btn {
-    display: inline-flex; align-items: center; background: #F5A623;
-    color: #fff; font-size: 16px; font-weight: 600; padding: 16px 40px;
-    border-radius: 999px; text-decoration: none; border: none; cursor: pointer;
-    font-family: var(--font); transition: opacity .2s; letter-spacing: .02em;
-  }
-  .cta-btn:hover { opacity: .85; }
-  .cta-tagline { margin-top: 24px; font-size: 13px; color: var(--text-muted); }
-
-  /* ── Navigation ── */
-  .nav-arrow {
-    position: fixed; top: 50%; transform: translateY(-50%);
-    background: rgba(0,0,0,.05); border: 1px solid rgba(0,0,0,.10); color: #0a0a0a;
-    font-size: 18px; width: 44px; height: 44px; border-radius: 50%;
-    cursor: pointer; transition: border-color .2s, background .2s; z-index: 100;
-  }
-  .nav-arrow:hover { border-color: var(--accent); background: rgba(245,166,35,.10); }
-  .nav-arrow.prev { left: 20px; }
-  .nav-arrow.next { right: 20px; }
-  .nav-arrow.hidden { opacity: 0; pointer-events: none; }
-
-  .nav-dots { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 100; }
-  .nav-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(0,0,0,.18); cursor: pointer; transition: background .2s; }
-  .nav-dot.active { background: var(--accent); }
-
-  /* ── Branding watermark ── */
-  .wbtm-brand {
-    position: fixed; bottom: 22px; right: 28px;
-    font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
-    color: rgba(0,0,0,.18); z-index: 100;
-  }
-
-  /* ── Dark Mode ── */
-  body.dark {
-    --bg:                #0a0a0a;
-    --bg-card:           rgba(255,255,255,.07);
-    --text:              #f0f0f0;
-    --text-muted:        rgba(255,255,255,.45);
-    --border:            rgba(255,255,255,.10);
-    --cta-title-color:   #f0f0f0;
-    --cta-sub-color:     rgba(255,255,255,.55);
-    --cta-tagline-color: rgba(255,255,255,.3);
-    background:          #0a0a0a;
-    color:               #f0f0f0;
-  }
-  body.dark .slide.light          { background: #111111; color: #f0f0f0; }
-  body.dark .hero-title           { color: #f0f0f0; -webkit-text-fill-color: #f0f0f0; }
-  body.dark .wolf-opening         { background: #000; }
-  body.dark .wolf-overlay         { background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,.55) 100%); }
-  body.dark .wolf-overlay-bottom  { background: linear-gradient(to top, rgba(0,0,0,.95) 0%, transparent 100%); }
-  body.dark .wolf-title           { color: #f0f0f0; }
-  body.dark .wolf-sub             { color: rgba(255,255,255,.4); }
-  body.dark .click-hint           { color: rgba(255,255,255,.22); }
-  body.dark .nav-arrow            { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.12); color: #f0f0f0; }
-  body.dark .nav-arrow:hover      { border-color: var(--accent); background: rgba(245,166,35,.12); }
-  body.dark .nav-dot              { background: rgba(255,255,255,.18); }
-  body.dark .wbtm-brand           { color: rgba(255,255,255,.18); }
-  body.dark .cta-video-overlay    { background: rgba(0,0,0,.35); }
-
-  /* ── Theme Toggle ── */
-  .theme-toggle {
-    position: fixed; top: 18px; right: 20px; z-index: 200;
-    width: 36px; height: 36px; border-radius: 50%;
-    background: rgba(0,0,0,.06); border: 1px solid rgba(0,0,0,.10);
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-    color: #0a0a0a; transition: background .3s, border-color .3s, color .3s;
-    padding: 0;
-  }
-  .theme-toggle:hover { border-color: var(--accent); background: rgba(245,166,35,.10); }
-  body.dark .theme-toggle { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.12); color: #f0f0f0; }
-  body.dark .theme-toggle:hover { border-color: var(--accent); background: rgba(245,166,35,.12); }
-  /* Light mode → show moon (click to go dark). Dark mode → show sun (click to go light). */
-  .theme-toggle .icon-moon { display: block; }
-  .theme-toggle .icon-sun  { display: none; }
-  body.dark .theme-toggle .icon-moon { display: none; }
-  body.dark .theme-toggle .icon-sun  { display: block; }
-
-  /* ── Mobile Responsive ── */
-  @media (max-width: 768px) {
-    /* 100dvh fixes iOS Safari where 100vh hides content behind the address bar */
-    body { height: 100dvh; }
-    .slides-container { height: 100dvh; }
-    .slide {
-      height: 100dvh;
-      padding: 24px 18px 88px; /* 88px bottom clears nav dots */
-      overflow-y: auto;   /* slides scroll if content is taller than screen */
-      overflow-x: hidden;
-    }
-    /* Wolf slide */
-    .wolf-bg {
-      background-size: cover;       /* fills portrait frame properly */
-      background-position: center 25%;
-    }
-    .wolf-content { bottom: 88px; padding: 0 18px; }
-    .wolf-title { font-size: clamp(22px, 6vw, 36px); }
-    /* Hero slide */
-    .hero-title { font-size: clamp(28px, 8vw, 48px); }
-    .hero-sub { font-size: 14px; margin-bottom: 24px; }
-    .hero-stat-row { gap: 16px; }
-    .hero-stat-num { font-size: 24px; }
-    .hero-stat-label { font-size: 11px; }
-    /* Services slide */
-    .section-title { font-size: clamp(22px, 5vw, 36px); }
-    .section-sub { font-size: 14px; margin-bottom: 20px; }
-    .cards-grid { grid-template-columns: 1fr; gap: 12px; }
-    .service-card { padding: 18px 16px; }
-    /* CTA slide */
-    .cta-title { font-size: clamp(26px, 7vw, 48px); }
-    .cta-sub { font-size: 15px; margin-bottom: 28px; }
-    /* Nav */
-    .nav-arrow.prev { left: 8px; }
-    .nav-arrow.next { right: 8px; }
-    .wbtm-brand { display: none; }
-    /* Glow orbs are 350-500px — too large for a phone, hide them */
-    .glow-orb { display: none; }
-  }
+  @media (max-width: 560px) { .g4, .g3 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
-<div class="slides-container">
+<div class="top">
+  <a class="home" href="../index.html" aria-label="wbtm.io home">
+    <img class="on-light" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%230A0A0A' d='M18 0H82A18 18 0 0 1 100 18V82A18 18 0 0 1 82 100H18A18 18 0 0 1 0 82V18A18 18 0 0 1 18 0Z'/%3E%3Cpath fill='%23F5A623' d='M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z'/%3E%3C/svg%3E" alt="WBTM">
+    <img class="on-dark" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%231E1E1E' d='M18 0H82A18 18 0 0 1 100 18V82A18 18 0 0 1 82 100H18A18 18 0 0 1 0 82V18A18 18 0 0 1 18 0Z'/%3E%3Cpath fill='%23F5A623' d='M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z'/%3E%3C/svg%3E" alt="WBTM">
+  </a>
+  <button class="theme" id="themeToggle" aria-label="Switch light or dark theme">
+    <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+  </button>
+</div>
 
-  <!-- Slide 0: Wolf Opening -->
-  <div class="slide wolf-opening active" id="slide-0">
-    <div class="glow-orb a"></div>
-    <div class="glow-orb b"></div>
-    <div class="wolf-bg"></div>
-    <div class="wolf-overlay"></div>
-    <div class="wolf-overlay-bottom"></div>
-    <div class="wolf-content">
-      <div class="wolf-badge">WBTM</div>
-      <div class="wolf-title">We Buildt To Multiply.</div>
-      <div class="wolf-sub">Automation · AI Agents · HubSpot CRM</div>
-    </div>
-    <div class="click-hint">Press → to continue</div>
+<!-- 1. Opening: the eyes become the wolf -->
+<section class="slide center-always active" data-name="opening">
+  <div class="content"><div id="opening">
+    <!-- The eyes sit just above the WBTM lettering. Hovering them draws the wolf (wbtm-wolf's
+         shapes, as lines only) behind the lettering. -->
+    <svg class="reveal" viewBox="0 0 120 130" role="img" aria-label="WBTM: the wolf's eyes above the lettering">
+      <g class="lines" fill="none">
+        <path pathLength="1" class="l0" d="M10 0L38 34L60 28L82 34L110 0L116 62L92 96L60 128L28 96L4 62Z"/>
+        <path pathLength="1" class="l1" d="M38 34L60 28L82 34L60 70Z"/>
+        <path pathLength="1" class="l2" d="M14 10L34 36L18 44Z"/>
+        <path pathLength="1" class="l2" d="M106 10L86 36L102 44Z"/>
+        <path pathLength="1" class="l3" d="M4 62L38 34M116 62L82 34"/>
+        <path pathLength="1" class="l4" d="M60 70L28 96M60 70L92 96M60 70L60 128"/>
+        <path pathLength="1" class="l5" d="M52 110H68L60 121Z"/>
+      </g>
+      <path class="eyes" fill="#F5A623" d="M28 56L50 63L42 69Z M92 56L70 63L78 69Z"/>
+      <!-- the WBTM lettering from wbtm-logo.svg; its outline in the page colour cuts the lines behind it -->
+      <path class="wordmark" fill-rule="evenodd" transform="translate(9.6 76) scale(0.4)" d="M0 0H13L22 40L32 6H44L54 40L63 0H76L61 60H48L38 24L28 60H15Z M84 0H120L128 8V24L122 30L130 37V52L122 60H84Z M97 11H114L116 13V21L114 24H97Z M97 35H115L117 38V46L114 49H97Z M138 0H184V13H168V60H154V13H138Z M192 60V0H206L222 26L238 0H252V60H239V24L226 44H218L205 24V60Z"/>
+    </svg>
+    <h1 class="tagline"><span>We Build To Multiply.</span></h1>
+  </div></div>
+  <div class="hint">Press → or swipe</div>
+</section>
+
+<!-- 2. The promise -->
+<section class="slide" data-name="promise">
+  <div class="content">
+    <div class="rule"></div>
+    <div class="label">What we do</div>
+    <h1>More qualified meetings. <em>Less manual work.</em></h1>
+    <p class="sub">WBTM builds and runs sales systems and AI tools for companies whose owners still sell. We do the prospecting work. You get the meetings.</p>
   </div>
+</section>
 
-  <!-- Slide 1: Hero -->
-  <div class="slide light" id="slide-1">
-    <div class="slide-content">
-      <div class="badge">We Buildt To Multiply · WBTM</div>
-      <h1 class="hero-title">We don't just build tools.<br><span>We multiply results.</span></h1>
-      <p class="hero-sub">We help businesses grow faster by combining automation, AI agents, and smart CRM strategies — so your team spends time on what actually matters.</p>
-      <div class="hero-stat-row">
-        <div class="hero-stat">
-          <div class="hero-stat-num">10×</div>
-          <div class="hero-stat-label">Faster workflows</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">3</div>
-          <div class="hero-stat-label">Core services</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-num">100%</div>
-          <div class="hero-stat-label">Custom built</div>
-        </div>
-      </div>
+<!-- 3. The sales system -->
+<section class="slide" data-name="sales-system">
+  <div class="content">
+    <div class="rule"></div>
+    <div class="label">Our core offer</div>
+    <h2>A sales system, built and run for you</h2>
+    <p class="sub">From an empty list to a booked meeting.</p>
+    <div class="grid g4">
+      <div class="step"><b>01</b><h3>Find</h3><p>Companies that fit your ideal customer: region, industry, size.</p></div>
+      <div class="step"><b>02</b><h3>Score</h3><p>Each one scored against your criteria, with evidence from its own website.</p></div>
+      <div class="step"><b>03</b><h3>Reach</h3><p>The right person gets a short, personal email sequence from your address.</p></div>
+      <div class="step"><b>04</b><h3>Meet</h3><p>Replies come to you. Every sequence aims at one thing: a booked meeting.</p></div>
+    </div>
+    <p class="note"><strong>Checks always on:</strong> your CRM is checked first, so no customer or duplicate gets a cold email.</p>
+  </div>
+</section>
+
+<!-- 4. Products -->
+<section class="slide" data-name="products">
+  <div class="content">
+    <div class="rule"></div>
+    <div class="label">Products</div>
+    <h2>Tools that multiply what your team does</h2>
+    <p class="sub">Built from real client work.</p>
+    <div class="grid g3">
+      <div class="card"><span class="tag">Live</span><h3>Put-A-Presentation</h3><p>Build customer presentations from a shared slide library, translate them, publish them as web pages, and see who viewed what.</p></div>
+      <div class="card"><span class="tag">New</span><h3>One Assistant per Role</h3><p>An AI assistant set up for each job role, connected to your systems. People just talk to it.</p></div>
+      <div class="card"><span class="tag">Services</span><h3>Automations &amp; AI agents</h3><p>Workflows that connect your tools, agents for research and writing, documentation and social media automation.</p></div>
     </div>
   </div>
+</section>
 
-  <!-- Slide 2: Services -->
-  <div class="slide light" id="slide-2">
-    <div class="slide-content">
-      <div class="section-label">What We Do</div>
-      <h2 class="section-title">Three ways we multiply your business</h2>
-      <p class="section-sub">Each service is built around one goal: less manual work, more results.</p>
-      <div class="cards-grid">
-        <div class="service-card"
-          data-umami-event="service-card-viewed"
-          data-umami-event-service="automation">
-          <div class="service-icon">⚡</div>
-          <div class="service-name">Workflow Automation</div>
-          <div class="service-desc">We map and automate your repetitive processes using n8n — from lead routing to reporting — so nothing falls through the cracks.</div>
-        </div>
-        <div class="service-card"
-          data-umami-event="service-card-viewed"
-          data-umami-event-service="ai-agents">
-          <div class="service-icon">🤖</div>
-          <div class="service-name">AI Agents</div>
-          <div class="service-desc">Custom AI agents that work inside your tools — answering questions, qualifying leads, summarizing data, and taking action automatically.</div>
-        </div>
-        <div class="service-card"
-          data-umami-event="service-card-viewed"
-          data-umami-event-service="hubspot-crm">
-          <div class="service-icon">🎯</div>
-          <div class="service-name">HubSpot CRM</div>
-          <div class="service-desc">Setup, cleanup, and strategy for HubSpot — sequences, pipelines, dashboards — so your sales team always knows what to do next.</div>
-        </div>
-      </div>
+<!-- 5. How we work -->
+<section class="slide" data-name="how">
+  <div class="content">
+    <div class="rule"></div>
+    <div class="label">How we work</div>
+    <h2>Three steps, no long project</h2>
+    <p class="sub">You stay focused on selling. We take the set-up and the running.</p>
+    <div class="grid g3">
+      <div class="step"><b>01</b><h3>Talk</h3><p>Who you sell to, what you use today, what a good meeting looks like.</p></div>
+      <div class="step"><b>02</b><h3>Build</h3><p>On the tools you already have where we can. You see each step before it goes live.</p></div>
+      <div class="step"><b>03</b><h3>Run &amp; improve</h3><p>We run it, read the results with you, and sharpen the targeting.</p></div>
     </div>
   </div>
+</section>
 
-  <!-- Slide 3: CTA with video background -->
-  <div class="slide cta-video" id="slide-3">
-    <video class="cta-video-bg" autoplay muted loop playsinline>
-      <source src="../assets/WBTM wolf-moving.mp4" type="video/mp4">
-    </video>
-    <div class="cta-video-overlay"></div>
-    <div class="slide-content">
-      <h2 class="cta-title">Ready to multiply<br>your results?</h2>
-      <p class="cta-sub">Let's talk about where you are today and where automation can take you.</p>
-      <a class="cta-btn"
-        href="https://wa.me/352691345342?text=Hi%2C%20I%20saw%20your%20presentation%20and%20I%27d%20like%20to%20learn%20more%20about%20your%20automation%20services."
-        target="_blank" rel="noopener"
-        data-umami-event="cta-clicked"
-        data-umami-event-action="lets-talk-whatsapp">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-right:8px;flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>Let's Talk →
+<!-- 6. Why WBTM -->
+<section class="slide" data-name="why">
+  <div class="content">
+    <div class="rule"></div>
+    <div class="label">Why WBTM</div>
+    <h2>The work done for you, at a price a small firm can pay</h2>
+    <p class="sub">Lead tools leave the work to you. Agencies charge for a whole team.</p>
+    <table>
+      <thead><tr><th></th><th>Lead tools</th><th>Agencies</th><th>WBTM</th></tr></thead>
+      <tbody>
+        <tr><td>Who does the work</td><td>You</td><td>The agency</td><td class="us">We do</td></tr>
+        <tr><td>CRM and customer check</td><td>If you set it up</td><td>Varies</td><td class="us">Always on</td></tr>
+        <tr><td>Fits an owner who sells, with no time</td><td>No</td><td>Too costly</td><td class="us">Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 7. Let's talk, with the wolf behind -->
+<section class="slide center-always" data-name="contact">
+  <video class="cta-video" id="ctaVideo" muted loop playsinline preload="none"></video>
+  <div class="cta-veil"></div>
+  <div class="content">
+    <h2>Ready to multiply your results?</h2>
+    <p class="sub">Tell us where you are today. We'll tell you honestly whether a system like this fits.</p>
+    <div class="actions">
+      <a class="btn" href="https://wa.me/352691345342?text=Hi%2C%20I%20saw%20your%20presentation%20and%20I%27d%20like%20to%20learn%20more."
+         target="_blank" rel="noopener" data-umami-event="cta-clicked" data-umami-event-action="lets-talk-whatsapp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        Let's talk
       </a>
-      <p class="cta-tagline">wbtm.io · We Buildt To Multiply</p>
+      <a class="btn outline" href="mailto:alex@wbtm.io" data-umami-event="cta-clicked" data-umami-event-action="email">alex@wbtm.io</a>
     </div>
+    <p class="small">More at <a href="../index.html" data-umami-event="home-opened">wbtm.io</a> · We Build To Multiply.</p>
   </div>
+</section>
 
-</div>
-
-<!-- Theme Toggle -->
-<button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-  <!-- Moon: visible in light mode → click to go dark -->
-  <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-  <!-- Sun: visible in dark mode → click to go light -->
-  <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-</button>
-
-<!-- Navigation -->
-<button class="nav-arrow prev hidden" id="btnPrev">&#8592;</button>
-<button class="nav-arrow next" id="btnNext">&#8594;</button>
-<div class="nav-dots">
-  <div class="nav-dot active" data-slide="0"></div>
-  <div class="nav-dot" data-slide="1"></div>
-  <div class="nav-dot" data-slide="2"></div>
-  <div class="nav-dot" data-slide="3"></div>
-</div>
-<div class="wbtm-brand">WBTM</div>
+<button class="arrow prev hidden" id="prev" aria-label="Previous slide">&#8592;</button>
+<button class="arrow next" id="next" aria-label="Next slide">&#8594;</button>
+<div class="dots" id="dots"></div>
 
 <script>
+const slides = [...document.querySelectorAll('.slide')];
+const dotsBox = document.getElementById('dots');
+const root = document.documentElement;
+const video = document.getElementById('ctaVideo');
+const WOLF = { light: '../assets/WBTM%20wolf-moving.mp4', dark: '../assets/WBTM%20wolf-moving%20black.mp4' };
 let current = 0;
-const slides = document.querySelectorAll('.slide');
-const dots   = document.querySelectorAll('.nav-dot');
+
+slides.forEach((s, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.setAttribute('aria-label', 'Slide ' + (i + 1));
+  d.onclick = () => goTo(i);
+  dotsBox.appendChild(d);
+});
+const dots = [...dotsBox.children];
+
+// The closing slide's wolf matches the theme; it only downloads when that slide shows
+function wolfVideo() {
+  const src = WOLF[root.classList.contains('dark') ? 'dark' : 'light'];
+  if (video.getAttribute('src') !== src) video.src = src;
+  video.play().catch(() => {});
+}
 
 function goTo(n) {
-  slides[current].classList.remove('active');
-  dots[current].classList.remove('active');
-  // Re-trigger fadeUp animation on content slides
-  const content = slides[n].querySelector('.slide-content');
-  if (content) {
-    content.style.animation = 'none';
-    content.offsetHeight;
-    content.style.animation = '';
-  }
+  if (n < 0 || n >= slides.length || n === current) return;
+  slides[current].classList.remove('active'); dots[current].classList.remove('active');
+  const c = slides[n].querySelector('.content');
+  c.style.animation = 'none'; c.offsetHeight; c.style.animation = '';
   current = n;
-  slides[current].classList.add('active');
-  dots[current].classList.add('active');
-  document.getElementById('btnPrev').classList.toggle('hidden', current === 0);
-  document.getElementById('btnNext').classList.toggle('hidden', current === slides.length - 1);
+  slides[n].classList.add('active'); dots[n].classList.add('active');
+  slides[n].scrollTop = 0;
+  document.getElementById('prev').classList.toggle('hidden', n === 0);
+  document.getElementById('next').classList.toggle('hidden', n === slides.length - 1);
+  if (slides[n].dataset.name === 'contact') wolfVideo(); else video.pause();
+  if (n === 0) { // replay the opening from the eyes
+    const r = document.getElementById('opening'), c = r.cloneNode(true);
+    c.querySelector('.reveal').classList.remove('built');
+    r.replaceWith(c); bindReveal();
+  }
+  if (window.umami) umami.track('slide-viewed', { slide: slides[n].dataset.name });
 }
 
-document.getElementById('btnNext').onclick = () => { if (current < slides.length - 1) goTo(current + 1); };
-document.getElementById('btnPrev').onclick = () => { if (current > 0) goTo(current - 1); };
-dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.slide)));
+document.getElementById('next').onclick = () => goTo(current + 1);
+document.getElementById('prev').onclick = () => goTo(current - 1);
 document.addEventListener('keydown', e => {
-  if ((e.key === 'ArrowRight' || e.key === ' ') && current < slides.length - 1) { e.preventDefault(); goTo(current + 1); }
-  if ((e.key === 'ArrowLeft' || e.key === 'Backspace') && current > 0) goTo(current - 1);
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); goTo(current + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') goTo(current - 1);
 });
+slides[0].addEventListener('click', e => { if (!e.target.closest('.reveal')) goTo(1); });
 
-// WBTM badge click → next slide
-document.querySelectorAll('.wolf-badge, .badge').forEach(el => {
-  el.style.cursor = 'pointer';
-  el.addEventListener('click', () => { if (current < slides.length - 1) goTo(current + 1); });
-});
-
-// ── Theme Toggle ──
-const wolfBg   = document.querySelector('.wolf-bg');
-const ctaVideo = document.querySelector('.cta-video-bg source');
-const videoEl  = document.querySelector('.cta-video-bg');
-
-function applyTheme(dark) {
-  document.body.classList.toggle('dark', dark);
-  // Swap wolf opening image
-  wolfBg.style.backgroundImage = dark
-    ? "url('../assets/logo-orange-blackbackground.png')"
-    : "url('../assets/logo-orange-whitebackground.png')";
-  // Swap CTA video source
-  const newSrc = dark ? '../assets/WBTM wolf-moving black.mp4' : '../assets/WBTM wolf-moving.mp4';
-  if (ctaVideo.src !== newSrc) {
-    ctaVideo.src = newSrc;
-    videoEl.load();
-  }
+// The eyes: hover builds the wolf, leaving takes it apart; a tap toggles it on phones
+function bindReveal() {
+  const r = document.querySelector('#opening .reveal');
+  let tracked = false;
+  r.addEventListener('mouseenter', () => {
+    r.classList.add('built');
+    if (!tracked && window.umami) { umami.track('wolf-built'); tracked = true; }
+  });
+  r.addEventListener('mouseleave', () => r.classList.remove('built'));
+  r.addEventListener('click', e => { if (matchMedia('(hover: none)').matches) r.classList.toggle('built'); });
 }
+bindReveal();
 
-document.getElementById('themeToggle').addEventListener('click', () => {
-  applyTheme(!document.body.classList.contains('dark'));
-});
-
-// Touch swipe support
-let touchStartX = 0, touchStartY = 0;
-document.addEventListener('touchstart', e => {
-  touchStartX = e.changedTouches[0].clientX;
-  touchStartY = e.changedTouches[0].clientY;
-}, { passive: true });
+// Swipe on phones
+let sx = 0, sy = 0;
+document.addEventListener('touchstart', e => { sx = e.changedTouches[0].clientX; sy = e.changedTouches[0].clientY; }, { passive: true });
 document.addEventListener('touchend', e => {
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  const dy = e.changedTouches[0].clientY - touchStartY;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
-    if (dx < 0 && current < slides.length - 1) goTo(current + 1);
-    if (dx > 0 && current > 0) goTo(current - 1);
-  }
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) goTo(current + (dx < 0 ? 1 : -1));
 }, { passive: true });
+
+// Theme switch, shared with the homepage
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const dark = root.classList.toggle('dark');
+  try { localStorage.setItem('wbtm-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  if (slides[current].dataset.name === 'contact') wolfVideo();
+  if (window.umami) umami.track('theme-switched', { to: dark ? 'dark' : 'light' });
+});
 </script>
 </body>
 </html>
