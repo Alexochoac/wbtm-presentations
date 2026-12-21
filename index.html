@@ -165,7 +165,44 @@
   @keyframes au-t2 { 0%,86% { opacity: 0; transform: scale(.4); } 89%,94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
   .au-eyes { animation: au-eyes 9s infinite; }
   @keyframes au-eyes { 0%,20%,30%,64%,74%,100% { filter: none; } 24%,68% { filter: drop-shadow(0 0 4px #F5A623); } }
+  /* Hero: what we do — many companies → WBTM does the work → meetings in your calendar (10 s loop) */
+  .hero .wrap.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .hero-grid h1 { font-size: clamp(40px, 4.8vw, 66px); }
+  .hero-anim { --line: #C9C9C4; --ink: #5C5C5C; --box: #FFFFFF; }
+  html.dark .hero-anim { --line: #4A4A4A; --ink: #B5B5B5; --box: #1E1E1E; }
+  .hero-anim svg { display: block; width: 100%; height: auto; }
+  .hero-anim * { transform-box: fill-box; transform-origin: center; }
+  .hero-anim .ha-lbl { fill: var(--ink); font: 600 12.5px var(--body); }
+  .hero-anim .ha-t, .hero-anim .ha-tp, .hero-anim .ha-fly, .hero-anim .ha-env, .hero-anim .ha-slot, .hero-anim .ha-eyes { animation: 10s ease-in-out infinite both; }
+  .hero-anim .ha-t { animation-name: ha-tile-dim; }
+  .hero-anim .ha-tp { animation-name: ha-tile-pick; }
+  .hero-anim .ha-fly { animation-name: ha-fly; }
+  .hero-anim .ha-env { animation-name: ha-env; }
+  .hero-anim .ha-eyes { animation-name: ha-eyes; }
+  @keyframes ha-tile-dim { 0% { opacity: 0; transform: scale(.6); } 7%,24% { opacity: 1; transform: none; } 30%,92% { opacity: .22; transform: none; } 100% { opacity: 0; } }
+  @keyframes ha-tile-pick { 0% { opacity: 0; transform: scale(.6); stroke: var(--line); } 7%,22% { opacity: 1; transform: none; stroke: var(--line); stroke-width: 1.2; } 27%,92% { opacity: 1; transform: none; stroke: #F5A623; stroke-width: 2.4; } 100% { opacity: 0; } }
+  @keyframes ha-fly { 0%,29% { opacity: 0; transform: none; } 31% { opacity: 1; transform: none; } 41% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 43%,100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+  @keyframes ha-eyes { 0%,40%,56%,100% { filter: none; } 46%,50% { filter: drop-shadow(0 0 5px #F5A623); } }
+  @keyframes ha-env { 0%,47% { opacity: 0; transform: none; } 49% { opacity: 1; transform: none; } 60% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(.8); } 62%,100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.8); } }
+  @keyframes ha-slot1 { 0%,60% { fill: var(--box); } 62%,93% { fill: #F5A623; } 100% { fill: var(--box); } }
+  @keyframes ha-slot2 { 0%,65% { fill: var(--box); } 67%,93% { fill: #F5A623; } 100% { fill: var(--box); } }
+  @keyframes ha-slot3 { 0%,70% { fill: var(--box); } 72%,93% { fill: #F5A623; } 100% { fill: var(--box); } }
+  @media (max-width: 960px) {
+    .hero .wrap.hero-grid { grid-template-columns: 1fr; gap: 8px; }
+    .hero-anim { max-width: 520px; margin-top: 24px; }
+  }
+  /* How we work: Run & improve is a loop — each lap around run → read → sharpen adds a taller bar (12 s, 4 laps) */
+  .step .card-anim { margin-top: 16px; }
+  .hw-spin { transform-box: view-box !important; transform-origin: 70px 75px !important; animation: hw-spin 3s linear infinite; }
+  .hw-bar { transform-origin: center bottom !important; animation: 12s ease-out infinite both; }
+  .hw-b2 { animation-name: hw-b2; } .hw-b3 { animation-name: hw-b3; } .hw-b4 { animation-name: hw-b4; }
+  @keyframes hw-spin { to { transform: rotate(360deg); } }
+  @keyframes hw-b2 { 0%,23% { transform: scaleY(0); } 28%,95% { transform: none; } 100% { transform: scaleY(0); } }
+  @keyframes hw-b3 { 0%,48% { transform: scaleY(0); } 53%,95% { transform: none; } 100% { transform: scaleY(0); } }
+  @keyframes hw-b4 { 0%,73% { transform: scaleY(0); } 78%,95% { transform: none; } 100% { transform: scaleY(0); } }
   @media (prefers-reduced-motion: reduce) {
+    .hero-anim * { animation: none !important; }
+    .hero-anim .ha-fly, .hero-anim .ha-env { opacity: 0; }
     .card-anim * { animation: none !important; }
     .card-anim .ca-pick, .card-anim .au-dot, .card-anim .pap-l2, .card-anim .pap-l3 { opacity: 0; }
   }
@@ -332,7 +369,8 @@
 <main id="top">
 
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div>
       <div class="label">We Build To Multiply</div>
       <h1>More qualified meetings. <em>Less manual work.</em></h1>
       <p>WBTM builds and runs sales systems and AI tools for companies whose owners still sell. We do the prospecting work. You get the meetings.</p>
@@ -340,6 +378,30 @@
         <a class="btn" href="#contact" data-umami-event="cta-clicked" data-umami-event-action="hero-lets-talk">Let's talk</a>
         <a class="btn outline" href="#sales-system">See how it works</a>
       </div>
+      </div>
+      <!-- what we do, in one loop: many companies → the few that fit → WBTM does the outreach → meetings land in your calendar -->
+      <div class="hero-anim" role="img" aria-label="Many companies go in, WBTM picks the ones that fit and reaches out, and meetings land in your calendar"><svg viewBox="0 0 420 210">
+        <rect class="ca-box ha-t" style="animation-delay:0s" x="14" y="50" width="22" height="20" rx="3"/><rect class="ca-box ha-tp" style="animation-delay:.05s" x="42" y="50" width="22" height="20" rx="3"/><rect class="ca-box ha-t" style="animation-delay:.1s" x="70" y="50" width="22" height="20" rx="3"/><rect class="ca-box ha-t" style="animation-delay:.15s" x="98" y="50" width="22" height="20" rx="3"/>
+        <rect class="ca-box ha-t" style="animation-delay:.1s" x="14" y="80" width="22" height="20" rx="3"/><rect class="ca-box ha-t" style="animation-delay:.15s" x="42" y="80" width="22" height="20" rx="3"/><rect class="ca-box ha-t" style="animation-delay:.2s" x="70" y="80" width="22" height="20" rx="3"/><rect class="ca-box ha-tp" style="animation-delay:.25s" x="98" y="80" width="22" height="20" rx="3"/>
+        <rect class="ca-box ha-t" style="animation-delay:.2s" x="14" y="110" width="22" height="20" rx="3"/><rect class="ca-box ha-t" style="animation-delay:.25s" x="42" y="110" width="22" height="20" rx="3"/><rect class="ca-box ha-t" style="animation-delay:.3s" x="70" y="110" width="22" height="20" rx="3"/><rect class="ca-box ha-t" style="animation-delay:.35s" x="98" y="110" width="22" height="20" rx="3"/>
+        <rect class="ca-box ha-tp" style="animation-delay:.3s" x="14" y="140" width="22" height="20" rx="3"/><rect class="ca-box ha-t" style="animation-delay:.35s" x="42" y="140" width="22" height="20" rx="3"/><rect class="ca-box ha-t" style="animation-delay:.4s" x="70" y="140" width="22" height="20" rx="3"/><rect class="ca-box ha-t" style="animation-delay:.45s" x="98" y="140" width="22" height="20" rx="3"/>
+        <path class="ca-line" d="M134 105 H178 M242 105 H284" stroke-dasharray="4 4"/>
+        <circle class="ca-fill-amber ha-fly" style="--dx:157px;--dy:45px" cx="53" cy="60" r="5"/>
+        <circle class="ca-fill-amber ha-fly" style="--dx:101px;--dy:15px;animation-delay:.2s" cx="109" cy="90" r="5"/>
+        <circle class="ca-fill-amber ha-fly" style="--dx:185px;--dy:-45px;animation-delay:.4s" cx="25" cy="150" r="5"/>
+        <rect x="186" y="81" width="48" height="48" rx="10" fill="#0A0A0A" stroke="#2C2C2C"/>
+        <path class="ca-fill-amber ha-eyes" d="M191.6 101.3L204.2 105.3L199.6 108.7Z M228.4 101.3L215.8 105.3L220.4 108.7Z"/>
+        <g class="ha-env" style="--dx:105px;--dy:-17px"><rect class="ca-fill-amber" x="233" y="100" width="16" height="11" rx="1.5"/><path d="M233 101 L241 107 L249 101" fill="none" stroke="#0A0A0A" stroke-width="1.3"/></g>
+        <g class="ha-env" style="--dx:139px;--dy:9px;animation-delay:.5s"><rect class="ca-fill-amber" x="233" y="100" width="16" height="11" rx="1.5"/><path d="M233 101 L241 107 L249 101" fill="none" stroke="#0A0A0A" stroke-width="1.3"/></g>
+        <g class="ha-env" style="--dx:71px;--dy:35px;animation-delay:1s"><rect class="ca-fill-amber" x="233" y="100" width="16" height="11" rx="1.5"/><path d="M233 101 L241 107 L249 101" fill="none" stroke="#0A0A0A" stroke-width="1.3"/></g>
+        <rect class="ca-box" x="290" y="50" width="112" height="112" rx="8"/><rect class="ca-fill-line" x="290" y="50" width="112" height="20" rx="8"/>
+        <rect class="ca-box" x="298" y="78" width="26" height="20" rx="3"/><rect class="ca-box ha-slot" style="animation-name:ha-slot1" x="332" y="78" width="26" height="20" rx="3"/><rect class="ca-box" x="366" y="78" width="26" height="20" rx="3"/>
+        <rect class="ca-box" x="298" y="104" width="26" height="20" rx="3"/><rect class="ca-box" x="332" y="104" width="26" height="20" rx="3"/><rect class="ca-box ha-slot" style="animation-name:ha-slot2" x="366" y="104" width="26" height="20" rx="3"/>
+        <rect class="ca-box ha-slot" style="animation-name:ha-slot3" x="298" y="130" width="26" height="20" rx="3"/><rect class="ca-box" x="332" y="130" width="26" height="20" rx="3"/><rect class="ca-box" x="366" y="130" width="26" height="20" rx="3"/>
+        <text class="ha-lbl" x="67" y="190" text-anchor="middle">Many companies</text>
+        <text class="ha-lbl" x="210" y="190" text-anchor="middle">We do the work</text>
+        <text class="ha-lbl" x="346" y="190" text-anchor="middle">You get meetings</text>
+      </svg></div>
     </div>
   </section>
 
@@ -350,7 +412,7 @@
       <h2>A sales system, built and run for you</h2>
       <p class="lead">From an empty list to a booked meeting. We set it up around your ideal customer, then keep it running and improving.</p>
       <!-- the four steps as an animation: a copy of products/Portable Implementation Guide Sales System/animations/how-the-sales-system-works/ (rebuild there, copy here) -->
-      <div class="explainer"><iframe id="salesAnim" class="theme-follow" data-src="assets/animations/how-the-sales-system-works.html" loading="lazy" title="How the sales system works: find, score, reach, meet"></iframe></div>
+      <div class="explainer"><iframe id="salesAnim" class="theme-follow" data-src="assets/animations/how-the-sales-system-works.html?embed=1" loading="lazy" title="How the sales system works: find, score, reach, meet"></iframe></div>
       <div class="note"><strong>Checks always on.</strong> Before any email goes out, the system checks your CRM, so an existing customer or a duplicate never gets a cold email from you.</div>
     </div>
   </section>
@@ -450,7 +512,23 @@
       <div class="steps" style="grid-template-columns: repeat(3, 1fr);">
         <div class="step"><h3>Talk</h3><p>A short call: who you sell to, what you use today, what a good meeting looks like.</p></div>
         <div class="step"><h3>Build</h3><p>We build on the tools you already have where we can, and show you each step before it goes live.</p></div>
-        <div class="step"><h3>Run &amp; improve</h3><p>We run it, read the results with you, and sharpen the targeting as replies come in.</p></div>
+        <div class="step"><h3>Run &amp; improve</h3><p>We run it, read the results with you, and sharpen the targeting as replies come in.</p>
+          <!-- loop: each lap of run → read → sharpen adds a taller bar -->
+          <div class="card-anim" aria-hidden="true"><svg viewBox="0 0 280 150">
+            <circle class="ca-line" cx="70" cy="75" r="48"/>
+            <circle class="ca-box" cx="70" cy="27" r="5"/><circle class="ca-box" cx="111.6" cy="99" r="5"/><circle class="ca-box" cx="28.4" cy="99" r="5"/>
+            <g class="hw-spin"><circle class="ca-fill-amber" cx="70" cy="27" r="6"/></g>
+            <text class="ca-txt" x="70" y="15" text-anchor="middle">Run</text>
+            <text class="ca-txt" x="114" y="120" text-anchor="middle">Read</text>
+            <text class="ca-txt" x="28" y="120" text-anchor="middle">Sharpen</text>
+            <path class="ca-line" d="M160 122 H270"/>
+            <rect class="ca-fill-line hw-bar" x="168" y="100" width="16" height="22" rx="2"/>
+            <rect class="ca-fill-line hw-bar hw-b2" x="194" y="86" width="16" height="36" rx="2"/>
+            <rect class="ca-fill-line hw-bar hw-b3" x="220" y="70" width="16" height="52" rx="2"/>
+            <rect class="ca-fill-amber hw-bar hw-b4" x="246" y="50" width="16" height="72" rx="2"/>
+            <text class="ca-txt ca-small" x="215" y="138" text-anchor="middle">meetings</text>
+          </svg></div>
+        </div>
       </div>
     </div>
   </section>
@@ -524,7 +602,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 function pageTheme() { return document.documentElement.classList.contains('dark') ? 'dark' : 'light'; }
 document.querySelectorAll('iframe.theme-follow').forEach(f => {
   f.addEventListener('load', () => { try { f.contentWindow.postMessage({ type: 'theme', value: pageTheme() }, '*'); } catch (e) {} });  // in case the theme changed while it loaded
-  f.src = f.dataset.src + '?theme=' + pageTheme();
+  f.src = f.dataset.src + (f.dataset.src.indexOf('?') < 0 ? '?' : '&') + 'theme=' + pageTheme();
 });
 document.getElementById('themeToggle').addEventListener('click', () => setTimeout(() => {  // after the toggle has switched the page
   document.querySelectorAll('iframe.theme-follow, #playerFrame').forEach(f => {
