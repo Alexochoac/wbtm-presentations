@@ -409,6 +409,37 @@
     html.dark .folds .card-toggle::before, html.dark .folds .card-toggle::after { background: var(--amber); }
   }
   @media (prefers-reduced-motion: reduce) { .folds .card-toggle::after { transition: none; } }
+
+  /* ── How we work: a drawing per step; on phones it sits beside the text ── */
+  .steps.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps.three .step { display: flex; flex-direction: column; }
+  .steps.three .step .card-anim { margin-top: auto; }
+  .steps.three .step p { margin-bottom: 16px; }
+  /* Talk: a question, an answer, then the three things we need get ticked */
+  .t-in { animation: 9s ease-in-out infinite both; }
+  .t1 { animation-name: t1; } .t2 { animation-name: t2; } .t3 { animation-name: t3; } .t4 { animation-name: t4; } .t5 { animation-name: t5; }
+  @keyframes t1 { 0%,4% { opacity: 0; } 10%,93% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes t2 { 0%,18% { opacity: 0; } 24%,93% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes t3 { 0%,34% { opacity: 0; } 40%,93% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes t4 { 0%,48% { opacity: 0; } 54%,93% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes t5 { 0%,62% { opacity: 0; } 68%,93% { opacity: 1; } 100% { opacity: 0; } }
+  @media (max-width: 760px) {
+    .steps.three { grid-template-columns: 1fr; gap: 24px; }
+    .steps.three .step { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 4px 16px; align-items: start; }
+    .steps.three .step::before { grid-column: 2; margin: 0; }
+    .steps.three .step h3, .steps.three .step p { grid-column: 2; margin: 0; }
+    .steps.three .step .card-anim { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+    .steps.three .card-anim .ca-txt { display: none; }
+  }
+
+  /* ── Contact: what happens after you write ── */
+  .next-steps { list-style: none; counter-reset: next; display: grid; gap: 18px; }
+  .next-steps li { counter-increment: next; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; color: #CCC; font-size: 16px; line-height: 1.5; }
+  .next-steps li::before { content: counter(next); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--amber); color: #0A0A0A; font: 600 15px var(--body); }
+  .next-steps b { display: block; color: #FFFFFF; font-weight: 600; }
+  .contact-card .title { color: #FFFFFF; font-weight: 600; font-size: 18px; margin-bottom: 20px; }
+  .contact-card .first { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid #3A3A3A; color: #BBBBBB; font-size: 15px; }
+  .contact-card .first a { font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -661,9 +692,33 @@
       <div class="label">How we work</div>
       <h2>Three steps, no long project</h2>
       <p class="lead">You stay focused on selling. We take the set-up and the running.</p>
-      <div class="steps" style="grid-template-columns: repeat(3, 1fr);">
-        <div class="step"><h3>Talk</h3><p>A short call: who you sell to, what you use today, what a good meeting looks like.</p></div>
-        <div class="step"><h3>Build</h3><p>We build on the tools you already have where we can, and show you each step before it goes live.</p></div>
+      <div class="steps three">
+        <div class="step"><h3>Talk</h3><p>A short call: who you sell to, what you use today, what a good meeting looks like.</p>
+          <!-- loop: a question, an answer, then the three things we need get ticked -->
+          <div class="card-anim" aria-hidden="true"><svg viewBox="0 0 280 150">
+            <g class="t-in t1"><rect class="ca-box" x="20" y="30" width="96" height="30" rx="10"/><path class="ca-line" d="M34 45 h66"/></g>
+            <g class="t-in t2"><rect x="52" y="74" width="80" height="30" rx="10" fill="#F5A623"/><path d="M66 89 h50" stroke="#0A0A0A" stroke-width="2"/></g>
+            <text class="ca-txt" x="76" y="132" text-anchor="middle">a short call</text>
+            <rect class="ca-box" x="168" y="22" width="92" height="88" rx="5"/>
+            <rect class="ca-box" x="180" y="36" width="14" height="14" rx="3"/><rect class="ca-box" x="180" y="59" width="14" height="14" rx="3"/><rect class="ca-box" x="180" y="82" width="14" height="14" rx="3"/>
+            <path class="ca-line" d="M204 43 h42 M204 66 h34 M204 89 h40"/>
+            <path class="t-in t3" d="M183 43 l3 3 l6 -6" fill="none" stroke="#F5A623" stroke-width="2.6"/><path class="t-in t4" d="M183 66 l3 3 l6 -6" fill="none" stroke="#F5A623" stroke-width="2.6"/><path class="t-in t5" d="M183 89 l3 3 l6 -6" fill="none" stroke="#F5A623" stroke-width="2.6"/>
+            <text class="ca-txt" x="214" y="132" text-anchor="middle">what we need</text>
+          </svg></div>
+        </div>
+        <div class="step"><h3>Build</h3><p>We build on the tools you already have where we can, and show you each step before it goes live.</p>
+          <!-- loop: your tools stay; our part joins them one by one; you see it before it goes live -->
+          <div class="card-anim" aria-hidden="true"><svg viewBox="0 0 280 150">
+            <path class="ca-line t-in t1" d="M88 34 L122 66"/><path class="ca-line t-in t2" d="M88 71 H122"/><path class="ca-line t-in t3" d="M88 108 L122 78"/>
+            <rect class="ca-box" x="20" y="22" width="68" height="24" rx="4"/><rect class="ca-box" x="20" y="59" width="68" height="24" rx="4"/><rect class="ca-box" x="20" y="96" width="68" height="24" rx="4"/>
+            <text class="ca-txt" x="54" y="38" text-anchor="middle">CRM</text><text class="ca-txt" x="54" y="75" text-anchor="middle">Email</text><text class="ca-txt" x="54" y="112" text-anchor="middle">Calendar</text>
+            <rect x="122" y="49" width="44" height="44" rx="8" fill="#0A0A0A"/><g fill="#F5A623"><path d="M127.1 67.6 L138.7 71.3 L134.5 74.4Z"/><path d="M160.9 67.6 L149.3 71.3 L153.5 74.4Z"/></g>
+            <path class="ca-line t-in t4" d="M166 71 H196"/>
+            <g class="t-in t4"><rect class="ca-box ca-amber-s" x="196" y="46" width="64" height="50" rx="5"/><path class="ca-line" d="M206 60 h32 M206 70 h22"/></g>
+            <g class="t-in t5"><circle cx="252" cy="92" r="11" fill="#F5A623"/><path d="M247 92 l4 4 l7 -7" fill="none" stroke="#0A0A0A" stroke-width="2.4"/></g>
+            <text class="ca-txt" x="228" y="124" text-anchor="middle">you see it first</text>
+          </svg></div>
+        </div>
         <div class="step"><h3>Run &amp; improve</h3><p>We run it, read the results with you, and sharpen the targeting as replies come in.</p>
           <!-- loop: each lap of run → read → sharpen adds a taller bar -->
           <div class="card-anim" aria-hidden="true"><svg viewBox="0 0 280 150">
@@ -691,7 +746,7 @@
         <div class="rule"></div>
         <div class="label">Contact</div>
         <h2>Ready to multiply your results?</h2>
-        <p class="lead">Tell us where you are today. We'll tell you honestly whether a system like this fits.</p>
+        <p class="lead">Tell us who you sell to and where you are today.</p>
         <div class="actions">
           <a class="btn" href="https://wa.me/352691345342?text=Hi%2C%20I%20saw%20wbtm.io%20and%20I%27d%20like%20to%20learn%20more."
              target="_blank" rel="noopener" data-umami-event="cta-clicked" data-umami-event-action="lets-talk-whatsapp">
@@ -701,11 +756,14 @@
           <a class="btn outline" href="mailto:alex@wbtm.io" data-umami-event="cta-clicked" data-umami-event-action="email">alex@wbtm.io</a>
         </div>
       </div>
-      <div class="contact-card" style="color:#fff">
-        <div><strong>Email</strong><a href="mailto:alex@wbtm.io">alex@wbtm.io</a></div>
-        <div><strong>Web</strong><a href="https://wbtm.io">wbtm.io</a></div>
-        <div><strong>Team</strong><a href="team/" data-umami-event="team-opened" data-umami-event-from="contact">Who does the work →</a></div>
-        <div style="margin:0"><strong>Quick intro</strong><a href="intro-wbtm/index.html" data-umami-event="intro-opened">The 1-minute presentation →</a></div>
+      <div class="contact-card">
+        <p class="title">What happens next</p>
+        <ol class="next-steps">
+          <li><span><b>You write</b>On WhatsApp or by email. A few lines are enough.</span></li>
+          <li><span><b>A short call</b>Who you sell to, and what you use today.</span></li>
+          <li><span><b>An honest answer</b>We tell you whether a system like this fits you.</span></li>
+        </ol>
+        <p class="first">Look around first: <a href="intro-wbtm/index.html" data-umami-event="intro-opened">Quick intro</a> · <a href="team/" data-umami-event="team-opened" data-umami-event-from="contact">Team</a></p>
       </div>
     </div>
   </section>
