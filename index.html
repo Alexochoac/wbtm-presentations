@@ -307,7 +307,8 @@
     .contact { grid-template-columns: 1fr; }
   }
   /* Menu folds into the ☰ button before its items would wrap */
-  @media (max-width: 1080px) {
+  @media (min-width: 1121px) { nav ul { gap: 20px; } nav .btn { padding: 11px 16px; } }
+  @media (max-width: 1120px) {
     .menu-toggle { display: block; }
     nav { display: none; position: absolute; top: 64px; left: 0; right: 0; margin: 0; background: var(--black); border-bottom: 1px solid #222; }
     nav.open { display: block; }
@@ -324,56 +325,6 @@
     .compare th, .compare td { padding: 12px 8px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-  /* ── Founder and team ── */
-  .team { --card: #FFFFFF; --edge: #E4E4E0; --line: #C9C9C4; --mute: #5C5C5C; --hot: #A35F00; }
-  html.dark .team { --card: #1E1E1E; --edge: #2C2C2C; --line: #4A4A4A; --mute: #A8A8A8; --hot: #F5A623; }
-  .team details { background: var(--card); border: 1px solid var(--edge); border-radius: var(--radius); }
-  .team summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; gap: 16px; align-items: start; padding: 22px; border-radius: var(--radius); }
-  .team summary::-webkit-details-marker { display: none; }
-  .team summary:hover h3, .team summary:hover h4 { color: var(--hot); }
-  .team summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-  .team details[open] > summary { padding-bottom: 14px; }
-  .team h3 { font-size: 22px; margin-bottom: 6px; }
-  .team h4 { font-size: 16px; font-weight: 600; line-height: 1.3; margin-bottom: 2px; }
-  .team p { color: var(--mute); font-size: 15px; line-height: 1.55; }
-  .team .kind { display: block; font-size: 13px; font-weight: 600; color: var(--hot); margin-bottom: 4px; }
-  .team .reports { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; color: inherit; }
-  .team .face { width: 44px; height: 44px; display: block; }
-  .team .under .face { width: 32px; height: 32px; }
-  /* each agent: its own tile and eyes; Wolf Black and Amber stay WBTM's alone */
-  .team .b { fill: var(--tile); } .team .e { fill: var(--eyes); }
-  .team .cos { --tile: #10284A; --eyes: #7CC0FF; } .team .cto { --tile: #0D3328; --eyes: #52E3A8; } .team .cmo { --tile: #461539; --eyes: #FF8ACD; }
-  .team .bld { --tile: #2E2066; --eyes: #BBA4FF; } .team .chk { --tile: #0B3C47; --eyes: #64E4F5; } .team .crm { --tile: #541D12; --eyes: #FF9878; }
-  /* founder card: fixed, nothing to open */
-  .team .founder { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: center; padding: 22px; background: var(--card); border: 1px solid var(--edge); border-radius: var(--radius); }
-  /* plus turns into minus when open */
-  .team .pm { position: relative; width: 16px; height: 16px; margin-top: 4px; }
-  .team .pm::before, .team .pm::after { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 2px; background: var(--hot); transition: transform .2s; }
-  .team .pm::after { transform: rotate(90deg); }
-  .team details[open] > summary .pm::after { transform: none; }
-  .team .more { padding: 0 22px 22px 82px; }
-  /* the chart: founder on top, three leads below, joined by lines */
-  .team .join { display: block; width: 100%; height: 44px; color: var(--line); }
-  .team .leads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
-  .team .leads .more { padding-left: 22px; }
-  .team .under { margin-top: 16px; display: grid; gap: 10px; }
-  .team .under details { background: transparent; border-color: var(--line); }
-  .team .under summary { grid-template-columns: 32px minmax(0, 1fr) 16px; gap: 12px; padding: 14px 16px; }
-  .team .under details[open] > summary { padding-bottom: 8px; }
-  .team .under .more { padding: 0 16px 16px; }
-  .team .sign { margin-top: 44px; text-align: center; font-family: var(--head); font-weight: 800; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.25; }
-  @media (max-width: 900px) {
-    .team .leads { grid-template-columns: 1fr; gap: 12px; }
-    .team .founder { max-width: none; }
-    .team .join { height: 24px; }
-    .team .join .wide { display: none; }
-  }
-  @media (min-width: 901px) { .team .join .narrow { display: none; } }
-  @media (max-width: 560px) {
-    .team .more { padding-left: 22px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .team .pm::after { transition: none; } }
 </style>
 </head>
 <body>
@@ -398,11 +349,12 @@
     </a>
     <nav id="nav">
       <ul>
-        <li><a href="intro-wbtm/index.html" data-umami-event="intro-opened" data-umami-event-from="nav-about">About</a></li>
+        <li><a href="intro-wbtm/index.html" data-umami-event="intro-opened" data-umami-event-from="nav-about">Quick intro</a></li>
         <li><a href="#sales-system">Sales system</a></li>
         <li><a href="#products">Products</a></li>
         <li><a href="#how">How we work</a></li>
         <li><a href="#why">Why WBTM</a></li>
+        <li><a href="team/" data-umami-event="team-opened" data-umami-event-from="nav">Team</a></li>
         <li><a class="btn" href="#contact" data-umami-event="cta-clicked" data-umami-event-action="nav-lets-talk">Let's talk</a></li>
         <li><a class="btn ghost" href="https://maxi.wbtm.io" data-umami-event="customer-login">Customer login</a></li>
       </ul>
@@ -601,70 +553,6 @@
     </div>
   </section>
 
-  <section class="snow" id="team">
-    <div class="wrap team">
-      <div class="rule"></div>
-      <div class="label">Founder and team</div>
-      <h2>One founder. A team of AI agents.</h2>
-      <p class="lead">You deal with one person. Behind them, AI agents do the daily work, each with one clear job.</p>
-
-      <div class="founder">
-        <svg class="face" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="18" fill="#0A0A0A"/><path fill="#F5A623" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg>
-        <div><h3>Founder and CEO</h3><p>Sells, decides, and is the person you talk to.</p></div>
-      </div>
-
-      <svg class="join" viewBox="0 0 1080 44" preserveAspectRatio="none" aria-hidden="true">
-        <path class="wide" d="M540 0V22M173 44V22H907V44M540 22V44" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-        <path class="narrow" d="M540 0V44" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-      </svg>
-
-      <div class="leads">
-        <details>
-          <summary data-umami-event="team-card" data-umami-event-who="chief-of-staff">
-            <svg class="face cos" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" width="100" height="100" rx="18"/><path class="e" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg>
-            <span><span class="kind">AI agent</span><h3>Chief of Staff</h3><p>Keeps every project moving.</p></span>
-            <span class="pm" aria-hidden="true"></span>
-          </summary>
-          <div class="more"><p>Knows the rules, the projects and what is still open. Hands each job to the right agent, and asks the founder before anything that can't be undone.</p></div>
-        </details>
-
-        <details>
-          <summary data-umami-event="team-card" data-umami-event-who="cto">
-            <svg class="face cto" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" width="100" height="100" rx="18"/><path class="e" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg>
-            <span><span class="kind">AI agent</span><h3>CTO</h3><p>Plans how your tools work together.</p><span class="reports">Leads 2 agents</span></span>
-            <span class="pm" aria-hidden="true"></span>
-          </summary>
-          <div class="more">
-            <p>Turns what you need into a plan. One agent builds it and a different one checks it.</p>
-            <div class="under">
-              <details><summary data-umami-event="team-card" data-umami-event-who="automation-builder"><svg class="face bld" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" width="100" height="100" rx="18"/><path class="e" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg><span><h4>Automation Builder</h4><p>Connects your tools.</p></span><span class="pm" aria-hidden="true"></span></summary>
-                <div class="more"><p>Builds and repairs the automations between your CRM, email and calendar. Uses only the access it was given for that job.</p></div></details>
-              <details><summary data-umami-event="team-card" data-umami-event-who="checker"><svg class="face chk" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" width="100" height="100" rx="18"/><path class="e" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg><span><h4>Checker</h4><p>Tests the builder's work.</p></span><span class="pm" aria-hidden="true"></span></summary>
-                <div class="more"><p>Compares the result with the live system and answers pass, fail or can't tell. It can look but not change anything, so it can't hide a mistake.</p></div></details>
-            </div>
-          </div>
-        </details>
-
-        <details>
-          <summary data-umami-event="team-card" data-umami-event-who="cmo">
-            <svg class="face cmo" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" width="100" height="100" rx="18"/><path class="e" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg>
-            <span><span class="kind">AI agent</span><h3>CMO</h3><p>Plans who to write to, and what to say.</p><span class="reports">Leads 1 agent</span></span>
-            <span class="pm" aria-hidden="true"></span>
-          </summary>
-          <div class="more">
-            <p>Designs the email sequences and drafts the replies. Every sequence is approved by a person before it is used.</p>
-            <div class="under">
-              <details><summary data-umami-event="team-card" data-umami-event-who="crm-specialist"><svg class="face crm" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" width="100" height="100" rx="18"/><path class="e" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg><span><h4>CRM Specialist</h4><p>Looks after your customer data.</p></span><span class="pm" aria-hidden="true"></span></summary>
-                <div class="more"><p>Finds and counts records, explains why a list looks wrong, and makes only the changes it was cleared to make.</p></div></details>
-            </div>
-          </div>
-        </details>
-      </div>
-
-      <p class="sign" style="color:inherit">Agents do the work. The founder answers for it.</p>
-    </div>
-  </section>
-
   <section id="contact">
     <div class="wrap contact">
       <div>
@@ -684,7 +572,8 @@
       <div class="contact-card" style="color:#fff">
         <div><strong>Email</strong><a href="mailto:alex@wbtm.io">alex@wbtm.io</a></div>
         <div><strong>Web</strong><a href="https://wbtm.io">wbtm.io</a></div>
-        <div style="margin:0"><strong>Short intro</strong><a href="intro-wbtm/index.html" data-umami-event="intro-opened">The 1-minute presentation →</a></div>
+        <div><strong>Team</strong><a href="team/" data-umami-event="team-opened" data-umami-event-from="contact">Who does the work →</a></div>
+        <div style="margin:0"><strong>Quick intro</strong><a href="intro-wbtm/index.html" data-umami-event="intro-opened">The 1-minute presentation →</a></div>
       </div>
     </div>
   </section>
@@ -694,7 +583,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> WBTM — We Build To Multiply.</span>
-    <span><a href="intro-wbtm/index.html">Intro presentation</a> · <a href="mailto:alex@wbtm.io">alex@wbtm.io</a></span>
+    <span><a href="team/" data-umami-event="team-opened" data-umami-event-from="footer">Team</a> · <a href="intro-wbtm/index.html">Quick intro</a> · <a href="mailto:alex@wbtm.io">alex@wbtm.io</a></span>
   </div>
 </footer>
 

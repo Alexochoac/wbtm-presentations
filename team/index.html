@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team — WBTM</title>
+<meta name="description" content="Who does the work at WBTM: one founder and a team of AI agents, each with one clear job.">
+<link rel="icon" type="image/svg+xml" href="../assets/wbtm-mark.svg">
+<script>
+  // Same theme setting as the homepage, set before the page paints
+  try {
+    const t = localStorage.getItem('wbtm-theme');
+    if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- Umami Analytics -->
+<script defer src="https://umami.wbtm.io/script.js"
+  data-website-id="2056a7e6-dbd6-4246-a205-4f89ffe8a37f"
+  data-domains="wbtm.io,www.wbtm.io"
+  data-api="https://umami.wbtm.io/api/collect"></script>
+
+<style>
+  /* Base styles copied from ../index.html: change both */
+  :root {
+    --black: #0A0A0A; --graphite: #1E1E1E; --amber: #F5A623; --burnt: #A35F00;
+    --steel: #5C5C5C; --snow: #F4F4F2; --white: #FFFFFF;
+    --radius: 6px; --max: 1120px;
+    --head: 'Archivo', 'Inter', system-ui, sans-serif;
+    --body: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--body); color: var(--black); background: var(--snow); line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100dvh; display: flex; flex-direction: column; }
+  main { flex: 1; }
+  .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+  header { position: sticky; top: 0; z-index: 50; background: var(--black); color: var(--white); border-bottom: 1px solid #222; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .logo svg { height: 36px; width: auto; display: block; }
+  .head-right { display: flex; align-items: center; gap: 16px; }
+  .back { color: #DDD; text-decoration: none; font-size: 15px; white-space: nowrap; }
+  .back:hover { color: var(--amber); }
+  .btn { display: inline-flex; align-items: center; background: var(--amber); color: var(--black); font-weight: 600; font-size: 15px; padding: 11px 22px; border-radius: var(--radius); text-decoration: none; white-space: nowrap; }
+  .btn:hover { background: #FFB846; }
+  .theme-toggle { background: none; border: 1px solid #444; color: #DDD; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+  .theme-toggle:hover { border-color: var(--amber); color: var(--amber); }
+  .theme-toggle .sun { display: none; }
+  html.dark .theme-toggle .sun { display: block; }
+  html.dark .theme-toggle .moon { display: none; }
+  section { padding: 72px 0 80px; }
+  .label { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--burnt); margin-bottom: 14px; }
+  h1 { font-size: clamp(32px, 4.4vw, 52px); margin-bottom: 16px; max-width: 820px; }
+  .lead { font-size: 18px; color: var(--steel); max-width: 680px; margin-bottom: 48px; }
+  .rule { width: 48px; height: 3px; background: var(--amber); margin-bottom: 22px; }
+  .next { text-align: center; margin-top: 24px; }
+  footer { background: var(--black); color: #888; padding: 32px 0; border-top: 1px solid #222; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: #AAA; text-decoration: none; }
+  footer a:hover { color: var(--amber); }
+  html.dark body { background: #141414; color: #F0F0F0; }
+  html.dark .label { color: var(--amber); }
+  html.dark .lead { color: #B5B5B5; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  @media (max-width: 760px) { section { padding: 56px 0 64px; } }
+
+  /* ── Founder and team ── */
+  .team { --card: #FFFFFF; --edge: #E4E4E0; --line: #C9C9C4; --mute: #5C5C5C; --hot: #A35F00; }
+  html.dark .team { --card: #1E1E1E; --edge: #2C2C2C; --line: #4A4A4A; --mute: #A8A8A8; --hot: #F5A623; }
+  .team details { background: var(--card); border: 1px solid var(--edge); border-radius: var(--radius); }
+  .team summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; gap: 16px; align-items: start; padding: 22px; border-radius: var(--radius); }
+  .team summary::-webkit-details-marker { display: none; }
+  .team summary:hover h2, .team summary:hover h3 { color: var(--hot); }
+  .team summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .team details[open] > summary { padding-bottom: 14px; }
+  .team h2 { font-size: 22px; margin-bottom: 6px; }
+  .team h3 { font-family: var(--body); letter-spacing: 0; font-size: 16px; font-weight: 600; line-height: 1.3; margin-bottom: 2px; }
+  .team p { color: var(--mute); font-size: 15px; line-height: 1.55; }
+  .team .kind { display: block; font-size: 13px; font-weight: 600; color: var(--hot); margin-bottom: 4px; }
+  .team .reports { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; color: inherit; }
+  .team .face { width: 44px; height: 44px; display: block; }
+  .team .under .face { width: 32px; height: 32px; }
+  /* each agent: its own tile and eyes; Wolf Black and Amber stay WBTM's alone */
+  .team .b { fill: var(--tile); } .team .e { fill: var(--eyes); }
+  .team .cos { --tile: #10284A; --eyes: #7CC0FF; } .team .cto { --tile: #0D3328; --eyes: #52E3A8; } .team .cmo { --tile: #461539; --eyes: #FF8ACD; }
+  .team .bld { --tile: #2E2066; --eyes: #BBA4FF; } .team .chk { --tile: #0B3C47; --eyes: #64E4F5; } .team .crm { --tile: #541D12; --eyes: #FF9878; }
+  /* founder card: fixed, nothing to open */
+  .team .founder { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: center; padding: 22px; background: var(--card); border: 1px solid var(--edge); border-radius: var(--radius); }
+  /* plus turns into minus when open */
+  .team .pm { position: relative; width: 16px; height: 16px; margin-top: 4px; }
+  .team .pm::before, .team .pm::after { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 2px; background: var(--hot); transition: transform .2s; }
+  .team .pm::after { transform: rotate(90deg); }
+  .team details[open] > summary .pm::after { transform: none; }
+  .team .more { padding: 0 22px 22px 82px; }
+  /* the chart: founder on top, three leads below, joined by lines */
+  .team .join { display: block; width: 100%; height: 44px; color: var(--line); }
+  .team .leads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .team .leads .more { padding-left: 22px; }
+  .team .under { margin-top: 16px; display: grid; gap: 10px; }
+  .team .under details { background: transparent; border-color: var(--line); }
+  .team .under summary { grid-template-columns: 32px minmax(0, 1fr) 16px; gap: 12px; padding: 14px 16px; }
+  .team .under details[open] > summary { padding-bottom: 8px; }
+  .team .under .more { padding: 0 16px 16px; }
+  .team .sign { margin-top: 44px; text-align: center; font-family: var(--head); font-weight: 800; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.25; }
+  @media (max-width: 900px) {
+    .team .leads { grid-template-columns: 1fr; gap: 12px; }
+    .team .founder { max-width: none; }
+    .team .join { height: 24px; }
+    .team .join .wide { display: none; }
+  }
+  @media (min-width: 901px) { .team .join .narrow { display: none; } }
+  @media (max-width: 560px) {
+    .team .more { padding-left: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .team .pm::after { transition: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="../" aria-label="WBTM home">
+      <svg viewBox="0 0 334 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path fill="#1E1E1E" d="M18 0H82A18 18 0 0 1 100 18V82A18 18 0 0 1 82 100H18A18 18 0 0 1 0 82V18A18 18 0 0 1 18 0Z"/>
+        <path fill="#F5A623" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/>
+        <path fill="#FFFFFF" fill-rule="evenodd" transform="translate(124 25) scale(0.8333)" d="M0 0H13L22 40L32 6H44L54 40L63 0H76L61 60H48L38 24L28 60H15Z M84 0H120L128 8V24L122 30L130 37V52L122 60H84Z M97 11H114L116 13V21L114 24H97Z M97 35H115L117 38V46L114 49H97Z M138 0H184V13H168V60H154V13H138Z M192 60V0H206L222 26L238 0H252V60H239V24L226 44H218L205 24V60Z"/>
+      </svg>
+    </a>
+    <div class="head-right">
+      <a class="back" href="../" data-umami-event="home-opened" data-umami-event-from="team">← Home</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch light or dark theme">
+        <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="snow" id="team">
+    <div class="wrap team">
+      <div class="rule"></div>
+      <div class="label">Founder and team</div>
+      <h1>One founder. A team of AI agents.</h1>
+      <p class="lead">You deal with one person. Behind them, AI agents do the daily work, each with one clear job.</p>
+
+      <div class="founder">
+        <svg class="face" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="18" fill="#0A0A0A"/><path fill="#F5A623" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg>
+        <div><h2>Founder and CEO</h2><p>Sells, decides, and is the person you talk to.</p></div>
+      </div>
+
+      <svg class="join" viewBox="0 0 1080 44" preserveAspectRatio="none" aria-hidden="true">
+        <path class="wide" d="M540 0V22M173 44V22H907V44M540 22V44" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+        <path class="narrow" d="M540 0V44" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+      </svg>
+
+      <div class="leads">
+        <details>
+          <summary data-umami-event="team-card" data-umami-event-who="chief-of-staff">
+            <svg class="face cos" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" width="100" height="100" rx="18"/><path class="e" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg>
+            <span><span class="kind">AI agent</span><h2>Chief of Staff</h2><p>Keeps every project moving.</p></span>
+            <span class="pm" aria-hidden="true"></span>
+          </summary>
+          <div class="more"><p>Knows the rules, the projects and what is still open. Hands each job to the right agent, and asks the founder before anything that can't be undone.</p></div>
+        </details>
+
+        <details>
+          <summary data-umami-event="team-card" data-umami-event-who="cto">
+            <svg class="face cto" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" width="100" height="100" rx="18"/><path class="e" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg>
+            <span><span class="kind">AI agent</span><h2>CTO</h2><p>Plans how your tools work together.</p><span class="reports">Leads 2 agents</span></span>
+            <span class="pm" aria-hidden="true"></span>
+          </summary>
+          <div class="more">
+            <p>Turns what you need into a plan. One agent builds it and a different one checks it.</p>
+            <div class="under">
+              <details><summary data-umami-event="team-card" data-umami-event-who="automation-builder"><svg class="face bld" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" width="100" height="100" rx="18"/><path class="e" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg><span><h3>Automation Builder</h3><p>Connects your tools.</p></span><span class="pm" aria-hidden="true"></span></summary>
+                <div class="more"><p>Builds and repairs the automations between your CRM, email and calendar. Uses only the access it was given for that job.</p></div></details>
+              <details><summary data-umami-event="team-card" data-umami-event-who="checker"><svg class="face chk" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" width="100" height="100" rx="18"/><path class="e" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg><span><h3>Checker</h3><p>Tests the builder's work.</p></span><span class="pm" aria-hidden="true"></span></summary>
+                <div class="more"><p>Compares the result with the live system and answers pass, fail or can't tell. It can look but not change anything, so it can't hide a mistake.</p></div></details>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary data-umami-event="team-card" data-umami-event-who="cmo">
+            <svg class="face cmo" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" width="100" height="100" rx="18"/><path class="e" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg>
+            <span><span class="kind">AI agent</span><h2>CMO</h2><p>Plans who to write to, and what to say.</p><span class="reports">Leads 1 agent</span></span>
+            <span class="pm" aria-hidden="true"></span>
+          </summary>
+          <div class="more">
+            <p>Designs the email sequences and drafts the replies. Every sequence is approved by a person before it is used.</p>
+            <div class="under">
+              <details><summary data-umami-event="team-card" data-umami-event-who="crm-specialist"><svg class="face crm" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" width="100" height="100" rx="18"/><path class="e" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg><span><h3>CRM Specialist</h3><p>Looks after your customer data.</p></span><span class="pm" aria-hidden="true"></span></summary>
+                <div class="more"><p>Finds and counts records, explains why a list looks wrong, and makes only the changes it was cleared to make.</p></div></details>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <p class="sign" style="color:inherit">Agents do the work. The founder answers for it.</p>
+      <p class="next"><a class="btn" href="../#contact" data-umami-event="cta-clicked" data-umami-event-action="team-lets-talk">Let's talk</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2027</span> WBTM — We Build To Multiply.</span>
+    <span><a href="../">wbtm.io</a> · <a href="mailto:alex@wbtm.io">alex@wbtm.io</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('wbtm-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+</script>
+</body>
+</html>
