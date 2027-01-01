@@ -269,6 +269,36 @@
   .deck-explainer iframe { width: 100%; height: 100%; border: 0; display: block; }
   @media (max-width: 860px) { .deck-explainer { width: 100%; aspect-ratio: auto; height: 520px; } }
   @media (prefers-reduced-motion: reduce) { .mt * { animation: none !important; } }
+
+  /* ── Why WBTM: drawings and movement copied from ../index.html, change both ── */
+  .why { --hot: var(--accent-text); }
+  .why .card-anim svg svg { width: 52px; height: 52px; }
+  .why .card .card-anim { margin: auto 0 0; }
+  /* 1: the setup block fades away, equal monthly bars stay */
+  .why .w-set { animation: w-set 8s ease-in-out infinite both; }
+  @keyframes w-set { 0%,18% { opacity: 1; transform: none; } 32%,92% { opacity: 0; transform: translateY(-10px); } 100% { opacity: 1; transform: none; } }
+  .why .w-no { animation: w-no 8s ease-in-out infinite both; }
+  @keyframes w-no { 0%,28% { opacity: 0; } 38%,90% { opacity: 1; } 96%,100% { opacity: 0; } }
+  /* 2: companies get picked one after the other */
+  .why .w-hit { animation: 8s ease-in-out infinite both; }
+  .why .h1 { animation-name: w-h1; } .why .h2 { animation-name: w-h2; } .why .h3 { animation-name: w-h3; } .why .h4 { animation-name: w-h4; }
+  @keyframes w-h1 { 0%,12% { opacity: 0; } 18%,92% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes w-h2 { 0%,26% { opacity: 0; } 32%,92% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes w-h3 { 0%,40% { opacity: 0; } 46%,92% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes w-h4 { 0%,54% { opacity: 0; } 60%,92% { opacity: 1; } 100% { opacity: 0; } }
+  /* 3: a message goes to one person and is answered */
+  .why .w-ask { animation: w-ask 8s ease-in-out infinite both; } .why .w-ans { animation: w-ans 8s ease-in-out infinite both; }
+  @keyframes w-ask { 0%,10% { opacity: 0; transform: translateX(-8px); } 18%,92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes w-ans { 0%,40% { opacity: 0; transform: translateX(8px); } 50%,92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @media (max-width: 560px) {
+    .why .sub { margin-bottom: 20px; }
+    .why .grid { gap: 10px; }
+    .slide.why .card { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 4px 16px; padding: 12px 14px; align-items: start; }
+    .why .card .card-anim { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+    .why .card .card-anim .ca-txt:not(.w-no) { display: none; }
+    .why .card h3 { font-size: 20px; margin: 0; } .slide.why .card p { margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .why .w-set { opacity: 0; } }
 </style>
 </head>
 <body>
@@ -480,20 +510,35 @@
 </section>
 
 <!-- 7. Why WBTM -->
-<section class="slide" data-name="why">
+<section class="slide why" data-name="why">
   <div class="content">
     <div class="rule"></div>
     <div class="label">Why WBTM</div>
-    <h2>The work done for you, at a price a small firm can pay</h2>
-    <p class="sub">Lead tools leave the work to you. Agencies charge for a whole team.</p>
-    <table>
-      <thead><tr><th></th><th>Lead tools</th><th>Agencies</th><th>WBTM</th></tr></thead>
-      <tbody>
-        <tr><td>Who does the work</td><td>You</td><td>The agency</td><td class="us">We do</td></tr>
-        <tr><td>CRM and customer check</td><td>If you set it up</td><td>Varies</td><td class="us">Always on</td></tr>
-        <tr><td>Fits an owner who sells, with no time</td><td>No</td><td>Too costly</td><td class="us">Yes</td></tr>
-      </tbody>
-    </table>
+    <h2>Less risk than another sales hire</h2>
+    <p class="sub">No rep to find, train and replace. We do the prospecting, you take the meetings.</p>
+    <div class="grid g3">
+      <div class="card"><h3>No setup fee</h3><p>One monthly fee covers building the system and running it.</p>
+      <div class="card-anim" aria-hidden="true"><svg viewBox="0 0 280 150">
+        <path class="ca-line" d="M24 116 H262"/>
+        <g class="w-set"><rect class="ca-box" x="36" y="34" width="44" height="82" rx="3" stroke-dasharray="4 4"/></g>
+        <text class="ca-txt" x="58" y="134" text-anchor="middle">setup</text>
+        <text class="ca-txt w-no" x="58" y="106" text-anchor="middle" style="font-size:22px;fill:var(--hot)">0</text>
+        <rect x="108" y="84" width="24" height="32" rx="2" fill="#F5A623"/><rect x="140" y="84" width="24" height="32" rx="2" fill="#F5A623"/><rect x="172" y="84" width="24" height="32" rx="2" fill="#F5A623"/><rect x="204" y="84" width="24" height="32" rx="2" fill="#F5A623"/><rect x="236" y="84" width="24" height="32" rx="2" fill="#F5A623"/><text class="ca-txt" x="184" y="134" text-anchor="middle">each month</text>
+      </svg></div></div>
+      <div class="card"><h3>Early proof</h3><p>You see the first companies we found before any email goes out.</p>
+      <div class="card-anim" aria-hidden="true"><svg viewBox="0 0 280 150"><rect class="ca-box" x="31" y="32" width="26" height="22" rx="3"/><rect class="ca-box" x="63" y="32" width="26" height="22" rx="3"/><rect class="ca-box" x="95" y="32" width="26" height="22" rx="3"/><rect class="ca-box" x="127" y="32" width="26" height="22" rx="3"/><rect class="ca-box" x="159" y="32" width="26" height="22" rx="3"/><rect class="ca-box" x="191" y="32" width="26" height="22" rx="3"/><rect class="ca-box" x="223" y="32" width="26" height="22" rx="3"/><rect class="ca-box" x="31" y="62" width="26" height="22" rx="3"/><rect class="ca-box" x="63" y="62" width="26" height="22" rx="3"/><rect class="ca-box" x="95" y="62" width="26" height="22" rx="3"/><rect class="ca-box" x="127" y="62" width="26" height="22" rx="3"/><rect class="ca-box" x="159" y="62" width="26" height="22" rx="3"/><rect class="ca-box" x="191" y="62" width="26" height="22" rx="3"/><rect class="ca-box" x="223" y="62" width="26" height="22" rx="3"/><rect class="ca-box" x="31" y="92" width="26" height="22" rx="3"/><rect class="ca-box" x="63" y="92" width="26" height="22" rx="3"/><rect class="ca-box" x="95" y="92" width="26" height="22" rx="3"/><rect class="ca-box" x="127" y="92" width="26" height="22" rx="3"/><rect class="ca-box" x="159" y="92" width="26" height="22" rx="3"/><rect class="ca-box" x="191" y="92" width="26" height="22" rx="3"/><rect class="ca-box" x="223" y="92" width="26" height="22" rx="3"/><g class="w-hit h1"><rect x="63" y="32" width="26" height="22" rx="3" fill="#F5A623"/><path d="M70 43 l4 4 l8 -8" fill="none" stroke="#0A0A0A" stroke-width="2.4"/></g><g class="w-hit h2"><rect x="127" y="62" width="26" height="22" rx="3" fill="#F5A623"/><path d="M134 73 l4 4 l8 -8" fill="none" stroke="#0A0A0A" stroke-width="2.4"/></g><g class="w-hit h3"><rect x="31" y="92" width="26" height="22" rx="3" fill="#F5A623"/><path d="M38 103 l4 4 l8 -8" fill="none" stroke="#0A0A0A" stroke-width="2.4"/></g><g class="w-hit h4"><rect x="191" y="62" width="26" height="22" rx="3" fill="#F5A623"/><path d="M198 73 l4 4 l8 -8" fill="none" stroke="#0A0A0A" stroke-width="2.4"/></g>
+        <text class="ca-txt" x="140" y="138" text-anchor="middle">companies that fit you</text>
+      </svg></div></div>
+      <div class="card"><h3>One person answers</h3><p>You talk to the founder, who answers for the work.</p>
+      <div class="card-anim" aria-hidden="true"><svg viewBox="0 0 280 150">
+        <circle class="ca-box" cx="58" cy="62" r="13"/><path class="ca-box" d="M34 104 a24 24 0 0 1 48 0 Z"/>
+        <text class="ca-txt" x="58" y="128" text-anchor="middle">you</text>
+        <rect x="198" y="52" width="52" height="52" rx="9" fill="#1E1E1E"/><svg x="198" y="52" width="52" height="52" viewBox="0 0 100 100"><path fill="#F5A623" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg>
+        <text class="ca-txt" x="224" y="128" text-anchor="middle">founder</text>
+        <g class="w-ask"><rect class="ca-box" x="100" y="48" width="58" height="22" rx="8"/><path class="ca-line" d="M110 59 h36"/></g>
+        <g class="w-ans"><rect x="122" y="80" width="58" height="22" rx="8" fill="#F5A623"/><path d="M132 91 h36" stroke="#0A0A0A" stroke-width="2"/></g>
+      </svg></div></div>
+    </div>
   </div>
 </section>
 
