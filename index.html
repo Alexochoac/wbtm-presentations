@@ -389,6 +389,26 @@
   html.dark .sales .note strong { color: #F0F0F0; }
   @media (max-width: 900px) { .sales-head { grid-template-columns: 1fr; gap: 12px; align-items: start; } }
   @media (max-width: 760px) { .sales .explainer { height: 480px; } }
+
+  /* ── Add-ons: on phones each card is a line that opens on a tap ── */
+  .card-head .tag { display: inline-block; }
+  .card-toggle { display: none; }
+  @media (max-width: 900px) {
+    .folds { gap: 12px; }
+    .folds .card { padding: 18px; }
+    .folds .card-head { position: relative; padding-right: 36px; }
+    .folds .card-head .tag { margin-bottom: 10px; }
+    .folds .card-head h3 { font-size: 20px; margin-bottom: 6px; }
+    .folds .card:not(.open) .card-anim, .folds .card:not(.open) a.more { display: none; }
+    .folds .card.open a.more { padding: 12px 0 4px; margin-top: 0 !important; }
+    .folds .card-toggle { display: block; position: absolute; inset: -18px; width: auto; background: none; border: 0; border-radius: var(--radius); cursor: pointer; }
+    .folds .card-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+    .folds .card-toggle::before, .folds .card-toggle::after { content: ""; position: absolute; right: 18px; top: 28px; width: 16px; height: 2px; background: var(--burnt); transition: transform .2s; }
+    .folds .card-toggle::after { transform: rotate(90deg); }
+    .folds .open .card-toggle::after { transform: none; }
+    html.dark .folds .card-toggle::before, html.dark .folds .card-toggle::after { background: var(--amber); }
+  }
+  @media (prefers-reduced-motion: reduce) { .folds .card-toggle::after { transition: none; } }
 </style>
 </head>
 <body>
@@ -416,7 +436,7 @@
         <li><a href="intro-wbtm/index.html" data-umami-event="intro-opened" data-umami-event-from="nav-about">Quick intro</a></li>
         <li><a href="#sales-system">Sales system</a></li>
         <li><a href="#why">Why WBTM</a></li>
-        <li><a href="#products">Products</a></li>
+        <li><a href="#products">Add-ons</a></li>
         <li><a href="#how">How we work</a></li>
         <li><a href="team/" data-umami-event="team-opened" data-umami-event-from="nav">Team</a></li>
         <li><a class="btn" href="#contact" data-umami-event="cta-clicked" data-umami-event-action="nav-lets-talk">Let's talk</a></li>
@@ -543,14 +563,17 @@
   <section id="products">
     <div class="wrap">
       <div class="rule"></div>
-      <div class="label">Products</div>
+      <div class="label">Add-ons</div>
       <h2>Tools that multiply what your team does</h2>
-      <p class="lead">Built from real client work, and offered again where they fit.</p>
+      <p class="lead">Add one to your sales system, or use it on its own.</p>
       <div class="cards">
         <div class="card" data-umami-event="product-card-viewed" data-umami-event-product="put-a-presentation">
-          <span class="tag">Live</span>
-          <h3>Put-A-Presentation</h3>
-          <p>Build, translate, share and track your sales presentations.</p>
+          <div class="card-head">
+            <span class="tag">Live</span>
+            <h3>Put-A-Presentation</h3>
+            <p>Build, translate, share and track your sales presentations.</p>
+            <button class="card-toggle" type="button" aria-expanded="false" aria-label="More about Put-A-Presentation"></button>
+          </div>
           <!-- loop: slides picked from the library → one deck → language switches → one link → views come in -->
           <div class="card-anim" aria-hidden="true"><svg viewBox="0 0 280 150">
             <rect class="ca-box" x="12" y="30" width="26" height="18" rx="2"/><rect class="ca-box" x="44" y="30" width="26" height="18" rx="2"/><rect class="ca-box" x="76" y="30" width="26" height="18" rx="2"/>
@@ -575,9 +598,12 @@
           <a class="more" href="https://put-a-presentation.wbtm.io" target="_blank" rel="noopener" data-umami-event="product-link" data-umami-event-product="put-a-presentation">Try the live demo →</a>
         </div>
         <div class="card" data-umami-event="product-card-viewed" data-umami-event-product="one-assistant-per-role">
-          <span class="tag soon">New</span>
-          <h3>One Assistant per Role</h3>
-          <p>An assistant for every role, set up on top of the AI you already use: Claude, ChatGPT or Gemini.</p>
+          <div class="card-head">
+            <span class="tag soon">New</span>
+            <h3>One Assistant per Role</h3>
+            <p>An assistant for every role, set up on top of the AI you already use: Claude, ChatGPT or Gemini.</p>
+            <button class="card-toggle" type="button" aria-expanded="false" aria-label="More about One Assistant per Role"></button>
+          </div>
           <!-- loop: your AI at the bottom → WBTM's set-up layer drops on top → each role lights up -->
           <div class="card-anim" aria-hidden="true"><svg viewBox="0 0 280 150">
             <rect class="ca-box" x="14" y="112" width="252" height="30" rx="6"/>
@@ -601,9 +627,12 @@
           <a class="more" style="margin-top:8px" href="#contact" data-umami-event="cta-clicked" data-umami-event-action="assistant-ask">Ask about it →</a>
         </div>
         <div class="card" data-umami-event="product-card-viewed" data-umami-event-product="automations-agents">
-          <span class="tag">Services</span>
-          <h3>Automations &amp; AI agents</h3>
-          <p>Your tools connected, and an agent doing the busywork between them.</p>
+          <div class="card-head">
+            <span class="tag">Services</span>
+            <h3>Automations &amp; AI agents</h3>
+            <p>Your tools connected, and an agent doing the busywork between them.</p>
+            <button class="card-toggle" type="button" aria-expanded="false" aria-label="More about Automations &amp; AI agents"></button>
+          </div>
           <!-- loop: work flows from one tool, through the agent, into the next; ticks show it done -->
           <div class="card-anim" aria-hidden="true"><svg viewBox="0 0 280 150">
             <path class="ca-line" d="M46 36 L140 75 L234 36 M46 114 L140 75 L234 114"/>
@@ -704,6 +733,11 @@
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
+// Add-ons: cards fold on phones (the CSS only folds below 900 px; without this script they stay open)
+document.querySelectorAll('#products .cards').forEach(c => c.classList.add('folds'));
+document.querySelectorAll('#products .card-toggle').forEach(b => b.addEventListener('click', () => {
+  b.setAttribute('aria-expanded', b.closest('.card').classList.toggle('open'));
+}));
 
 // Animations in iframes follow the page's theme: set on load, then told live when the toggle changes
 function pageTheme() { return document.documentElement.classList.contains('dark') ? 'dark' : 'light'; }
