@@ -377,6 +377,18 @@
   @media (prefers-reduced-motion: reduce) { .why .w-set { opacity: 0; } .why .versus .pm::after { transition: none; } }
   /* How we work sits on Snow since Why WBTM moved up: its drawing gets a white box */
   html:not(.dark) #how .card-anim { background: var(--white); }
+
+  /* ── Sales system: title, animation and check fit one laptop screen ── */
+  .sales { padding: 56px 0 64px; }
+  .sales-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: end; margin-bottom: 24px; }
+  .sales-head h2, .sales-head .lead { margin-bottom: 0; }
+  .sales .explainer { aspect-ratio: auto; height: clamp(360px, calc(100dvh - 330px), 600px); }
+  .sales .note { margin-top: 16px; padding: 4px 0 4px 16px; max-width: none; background: none; border-radius: 0; font-size: 15px; color: var(--steel); }
+  .sales .note strong { color: var(--black); }
+  html.dark .sales .note { background: none; color: #B5B5B5; }
+  html.dark .sales .note strong { color: #F0F0F0; }
+  @media (max-width: 900px) { .sales-head { grid-template-columns: 1fr; gap: 12px; align-items: start; } }
+  @media (max-width: 760px) { .sales .explainer { height: 480px; } }
 </style>
 </head>
 <body>
@@ -460,12 +472,14 @@
     </div>
   </section>
 
-  <section id="sales-system">
+  <section class="sales" id="sales-system">
     <div class="wrap">
       <div class="rule"></div>
       <div class="label">Our core offer</div>
-      <h2>A sales system, built and run for you</h2>
-      <p class="lead">From an empty list to a booked meeting. We set it up around your ideal customer, then keep it running and improving.</p>
+      <div class="sales-head">
+        <h2>A sales system, built and run for you</h2>
+        <p class="lead">From an empty list to a booked meeting. We set it up around your ideal customer, then keep it running and improving.</p>
+      </div>
       <!-- the four steps as an animation: a copy of products/Portable Implementation Guide Sales System/animations/how-the-sales-system-works/ (rebuild there, copy here) -->
       <div class="explainer"><iframe id="salesAnim" class="theme-follow" data-src="assets/animations/how-the-sales-system-works.html?embed=1" loading="lazy" title="How the sales system works: find, score, reach, meet"></iframe></div>
       <div class="note"><strong>Checks always on.</strong> Before any email goes out, the system checks your CRM, so an existing customer or a duplicate never gets a cold email from you.</div>

@@ -123,6 +123,8 @@ footer button{box-shadow:none}
 /* ?embed=1: inside wbtm.io the page already has the title and the logo, so the header and the wolf reveal are left out */
 html[data-embed] header{display:none}
 html[data-embed] main{padding-top:12px}
+/* narrow phones: all controls fit on one row */
+@media (max-width:420px){footer{gap:6px;padding-left:8px;padding-right:8px}footer>button{min-width:40px}.dots{gap:0}.dots button{width:20px}}
 </style>
 </head>
 <body>
