@@ -123,6 +123,8 @@ footer button{box-shadow:none}
 /* ?embed=1: inside wbtm.io the page already has the title and the logo, so the header and the wolf reveal are left out */
 html[data-embed] header{display:none}
 html[data-embed] main{padding-top:12px}
+/* ?controls=0: no play bar; the scenes simply run one after the other */
+html[data-controls="0"] footer,html[data-controls="0"] .bar{display:none}
 /* narrow phones: all controls fit on one row */
 @media (max-width:420px){footer{gap:6px;padding-left:8px;padding-right:8px}footer>button{min-width:40px}.dots{gap:0}.dots button{width:20px}}
 </style>
@@ -164,6 +166,7 @@ var q=new URLSearchParams(location.search);
 if(q.get("theme"))document.documentElement.dataset.theme=q.get("theme");
 if(q.get("bg")==="transparent")document.documentElement.dataset.bg="transparent";
 var EMBED=q.get("embed")==="1";if(EMBED)document.documentElement.dataset.embed="1";
+if(q.get("controls")==="0")document.documentElement.dataset.controls="0";
 /* the host app can switch the theme live: iframe.contentWindow.postMessage({type:"theme",value:"dark"},"*") */
 window.addEventListener("message",function(e){var d=e.data;if(d&&d.type==="theme"&&(d.value==="dark"||d.value==="light"))document.documentElement.dataset.theme=d.value;});
 function pts(a){return a.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");}

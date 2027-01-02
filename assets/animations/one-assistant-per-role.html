@@ -119,6 +119,11 @@ header h1 svg{width:1.7em;height:1.7em;flex:0 0 auto}
 .panel p{font-size:calc(var(--fs)*1.15);opacity:1;color:var(--muted)}
 .panel p b{color:var(--accent);font-weight:600}
 footer button{box-shadow:none}
+/* ?embed=1: inside a page that already has the title and the logo, so the header and the wolf reveal are left out */
+html[data-embed] header{display:none}
+html[data-embed] main{padding-top:12px}
+/* ?controls=0: no play bar; the scenes simply run one after the other */
+html[data-controls="0"] footer,html[data-controls="0"] .bar{display:none}
 .dots button.on i{background:var(--accent)}
 </style>
 </head>
@@ -158,6 +163,8 @@ function ease(x){x=clamp(x,0,1);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;}
 var q=new URLSearchParams(location.search);
 if(q.get("theme"))document.documentElement.dataset.theme=q.get("theme");
 if(q.get("bg")==="transparent")document.documentElement.dataset.bg="transparent";
+var EMBED=q.get("embed")==="1";if(EMBED)document.documentElement.dataset.embed="1";
+if(q.get("controls")==="0")document.documentElement.dataset.controls="0";
 /* the host app can switch the theme live: iframe.contentWindow.postMessage({type:"theme",value:"dark"},"*") */
 window.addEventListener("message",function(e){var d=e.data;if(d&&d.type==="theme"&&(d.value==="dark"||d.value==="light"))document.documentElement.dataset.theme=d.value;});
 function pts(a){return a.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");}
@@ -280,7 +287,7 @@ var SCENES=[
  {dur:9,label:"In practice",h:"“What's on my plate today?”",p:"Meetings, tasks and stalled deals on one page, <b>read live</b> from your CRM and calendar."},
  {dur:9,label:"In practice",h:"“Brief me on Example Windows Co.”",p:"Deals, people and open issues, then <b>a summary, the risks and a next step</b>. Ready before the meeting."},
  {dur:10,label:"Every role",h:"One foundation. A new role needs only its own skills.",p:"Rules, connections and safeguards are built once and reused for Sales, Service, Finance, and the next role you name."},
- {dur:10,label:"How it starts",h:"We build it with you.",p:"We map the role, connect your systems, write the skills and train the team. <b>You keep the folder.</b>"}
+ {dur:EMBED?7:10,label:"How it starts",h:"We build it with you.",p:"We map the role, connect your systems, write the skills and train the team. <b>You keep the folder.</b>"}
 ];
 var ALL=[gWin,gSrc,gRoles,gKit,gSteps,gEnd],ANS=[aGeneric,aDay,aBrief,aRole];
 function only(list,o){ALL.forEach(function(g){op(g,list.indexOf(g)>=0?o:0);});}
@@ -323,7 +330,7 @@ function render(t){
     only([gWin,gRoles],inn);roles(k);win(ROLES[k][1],true);
     ask(ROLES[k][2],true,seg(lt,.2,1.1));roleAns.textContent=ROLES[k][3];answer(aRole,seg(lt,1.3,1.7));
   }else{                             /* four steps tick off, then the brand's reveal */
-    only([gSteps,gEnd],1);op(gSteps,inn*(1-seg(t,5.2,5.9)));op(gEnd,seg(t,5.9,6.5));
+    only([gSteps,gEnd],1);if(EMBED){op(gSteps,inn);op(gEnd,0);}else{op(gSteps,inn*(1-seg(t,5.2,5.9)));op(gEnd,seg(t,5.9,6.5));}
     stepBox.forEach(function(b,i){var on=t>=.9+i;b.setAttribute("style",on?"fill:"+AMBER:"fill:var(--card)");op(stepTick[i],seg(t,.9+i,1.2+i));});
     reveal(ease(seg(t,6.9,7.7)));op(wolfFace,seg(t,7.5,8.3));op(tagline,seg(t,8.1,8.7));op(site,seg(t,8.5,9.1));
   }

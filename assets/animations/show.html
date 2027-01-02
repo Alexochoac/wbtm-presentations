@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>WBTM</title>
+<!--
+  Shows one WBTM drawing on its own, to embed anywhere:   show?name=road
+  The pictures come from drawings.js, so a change there shows here too.
+  Without a name it shows nothing. The list of names is kept in the vault, not online.
+  Switches (all off unless named):
+    words=1            the words that explain the drawing
+    title=1            the headline above it
+    logo=1             the WBTM mark, top left
+    theme=light|dark   without it, the visitor's own setting
+    bg=transparent     lets the page behind show through; or a colour, bg=F4F4F2
+  A page can switch the theme live:  frame.contentWindow.postMessage({type:"theme",value:"dark"},"*")
+-->
+<link rel="icon" type="image/svg+xml" href="../wbtm-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="drawings.css">
+<style>
+  :root { --head: 'Archivo', 'Inter', system-ui, sans-serif; --body: 'Inter', system-ui, sans-serif; --snow: #F4F4F2; --page: #FFFFFF; --ink-strong: #0A0A0A; }
+  html.dark { --page: #0A0A0A; --ink-strong: #F0F0F0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--body); color: var(--ink-strong); background: var(--page); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+
+  /* one drawing, as large as its frame allows */
+  .solo body { overflow: hidden; }
+  .box { position: relative; overflow: hidden; background: var(--page); }
+  .solo .box { height: 100vh; height: 100dvh; }
+  .fit { position: absolute; left: 50%; top: 50%; } /* centred first, then scaled, so any frame size works */
+  .title { display: none; font-size: 40px; text-align: center; margin-bottom: 28px; }
+  .words { display: none; font-size: 20px; line-height: 1.5; text-align: center; color: var(--d-mute); margin-top: 18px; }
+  .mark { display: none; position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; z-index: 2; }
+  .show-title .title, .show-words .words, .show-logo .mark { display: block; }
+  .box:not(.show-words) .stops { display: none; }
+  .box .fit .card-anim, .box .fit .hero-anim { margin: 0; max-width: none; border: 0; background: none; }
+  /* the shape of the frame decides, not its width: a small wide frame still gets the wide version */
+  .wide-frame .road { max-width: none; }
+  .wide-frame .road .wide { display: block; } .wide-frame .road .tall { display: none; }
+  .wide-frame .stops { grid-template: none / repeat(3, 1fr); padding: 0; max-width: none; text-align: center; }
+  .wide-frame .stop { align-self: start; } .wide-frame .stop p { margin: 0 auto; }
+  .wide-frame .lane { grid-template-columns: 190px minmax(0, 1fr); gap: 20px; text-align: left; }
+  .wide-frame .lane.hire { padding: 18px 28px 14px; } .wide-frame .lane.us { padding: 26px 28px 20px; }
+  .wide-frame .lane h3 { font-size: 21px; } .wide-frame .lane.us h3 { font-size: 26px; }
+  .wide-frame .lane li { font-size: 15px; } .wide-frame .lane li b { font-size: 19px; } .wide-frame .lane.us li b { font-size: 22px; }
+  .tall-frame .road .wide { display: none; }
+  .tall-frame .road .tall { display: block; position: absolute; left: 0; top: 0; width: 120px; height: 430px; }
+  .tall-frame .road { min-height: 430px; }
+  .tall-frame:not(.show-words) .road { width: 120px; margin: 0 auto; }
+  .tall-frame .stops { grid-template: 130px 130px 170px / 1fr; gap: 0; padding-left: 136px; text-align: left; }
+  .tall-frame .stop { align-self: center; } .tall-frame .stop p { margin: 0; }
+  .tall-frame .lane { grid-template-columns: minmax(0, 1fr); gap: 12px; text-align: center; }
+  .tall-frame .lane.hire, .tall-frame .lane.us { padding-left: 8px; padding-right: 8px; }
+  .tall-frame .lane li, .tall-frame .lane.us li { font-size: 13px; } .tall-frame .lane li b, .tall-frame .lane.us li b { font-size: 16px; }
+  .tall-frame .title { font-size: 28px; margin-bottom: 20px; } .tall-frame .words { font-size: 16px; }
+
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search), root = document.documentElement;
+const d = n => `<div data-drawing="${n}" aria-hidden="true"></div>`;
+const card = n => `<div class="card-anim" data-drawing="${n}" aria-hidden="true"></div>`;
+const hire = `<div class="lane hire"><h3>The risk of another sales hire</h3><div><ol><li><b>Find</b></li><li><b>Train</b></li><li><b>Replace</b></li></ol><div class="rail" data-drawing="lane-hire" aria-hidden="true"></div></div></div>`;
+const wbtm = `<div class="lane us"><h3>With WBTM</h3><div><ol><li><b>No setup fee</b>one monthly fee</li><li><b>See the list first</b>before any email goes out</li><li><b>Meetings</b>in your calendar</li></ol><div class="rail" data-drawing="lane-wbtm" aria-hidden="true"></div></div></div>`;
+// own: the drawing already carries its headline
+// name → headline, words, the drawing, and the width it is laid out at before it is scaled to its frame
+const SHOW = {
+  'road': { t: 'Three steps, no long project', w: 1120, b: `<div class="road">${d('road')}<div class="stops">
+      <div class="stop"><b>01</b><h3>Talk</h3><p>Who you sell to and what a good meeting looks like.</p></div>
+      <div class="stop"><b>02</b><h3>Build</h3><p>On the tools you already have where we can. You see each step first.</p></div>
+      <div class="stop"><b>03</b><h3>Run &amp; improve</h3><p>We run it, read the results with you, and sharpen the targeting.</p></div></div></div>` },
+  'lanes': { t: 'Less risk than another sales hire', p: 'We do the prospecting, you take the meetings.', w: 1040, b: hire + wbtm },
+  'lane-hire': { t: 'The risk of another sales hire', own: 1, w: 1040, b: hire },
+  'lane-wbtm': { t: 'With WBTM', own: 1, w: 1040, b: wbtm },
+  'more-meetings': { t: 'More qualified meetings. Less manual work.', p: 'We do the prospecting work. You get the meetings.', w: 640, b: `<div class="hero-anim" data-drawing="more-meetings" aria-hidden="true"></div>` },
+  'put-a-presentation': { t: 'Put-A-Presentation', p: 'Build, translate, share and track your sales presentations.', w: 560, b: card('put-a-presentation') },
+  'one-assistant-per-role': { t: 'One Assistant per Role', p: 'An assistant for every role, set up on top of the AI you already use: Claude, ChatGPT or Gemini.', w: 560, b: card('one-assistant-per-role') },
+  'automations': { t: 'Automations & AI agents', p: 'Your tools connected, and an agent doing the busywork between them.', w: 560, b: card('automations') }
+};
+const esc = s => s.replace(/&/g, '&amp;');
+const box = n => { const s = SHOW[n]; return `<div class="box" role="img" aria-label="${esc(s.t)}" data-w="${s.w}"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="18" fill="#0A0A0A" stroke="#2C2C2C"/><path fill="#F5A623" d="M11.6 42.2L38 50.6L28.4 57.8Z M88.4 42.2L62 50.6L71.6 57.8Z"/></svg><div class="fit">${s.own ? '' : `<h2 class="title">${esc(s.t)}</h2>`}${s.b}${s.p ? `<p class="words">${esc(s.p)}</p>` : ''}</div></div>`; };
+
+const dark = matchMedia('(prefers-color-scheme: dark)');
+const theme = v => root.classList.toggle('dark', v === 'dark');
+theme(['light', 'dark'].includes(q.get('theme')) ? q.get('theme') : dark.matches ? 'dark' : 'light');
+addEventListener('message', e => { const m = e.data; if (m && m.type === 'theme' && ['light', 'dark'].includes(m.value)) theme(m.value); });
+
+// lay each drawing out at its own width, then scale it to its frame
+function fit(b) {
+  const f = b.firstElementChild.nextElementSibling, W = b.clientWidth, H = b.clientHeight;
+  if (!W || !H) return;
+  const wide = W / H > 1.1, base = +b.dataset.w;
+  b.classList.toggle('wide-frame', wide); b.classList.toggle('tall-frame', !wide);
+  f.style.width = (wide ? base : Math.min(base, 400)) + 'px';
+  const pad = Math.min(W, H) * .05, top = b.classList.contains('show-logo') ? Math.max(pad, 48) : pad;
+  f.style.transform = `translate(-50%, -50%) scale(${Math.min((W - 2 * pad) / f.offsetWidth, (H - 2 * top) / f.offsetHeight)})`;
+}
+const ro = new ResizeObserver(es => es.forEach(e => fit(e.target.classList.contains('fit') ? e.target.parentElement : e.target)));
+
+const one = q.get('name');
+if (one && Object.prototype.hasOwnProperty.call(SHOW, one)) {
+  root.classList.add('solo'); document.title = SHOW[one].t + ' · WBTM';
+  document.body.insertAdjacentHTML('beforeend', box(one));
+  const b = document.querySelector('.box');
+  for (const k of ['words', 'title', 'logo']) b.classList.toggle('show-' + k, q.get(k) === '1');
+  const bg = q.get('bg') || '';
+  if (bg === 'transparent') { document.body.style.background = b.style.background = 'transparent'; root.style.colorScheme = 'normal'; }
+  else if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(bg)) { root.style.setProperty('--page', '#' + bg); root.style.setProperty('--d-under', '#' + bg); }
+}
+</script>
+<script src="drawings.js"></script>
+<script>
+document.querySelectorAll('.box').forEach(b => { fit(b); ro.observe(b); ro.observe(b.querySelector('.fit')); });
+</script>
+</body>
+</html>
