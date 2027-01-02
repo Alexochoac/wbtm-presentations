@@ -1,0 +1,166 @@
+/* How the WBTM drawings move and look. The drawings themselves are in drawings.js, next to this file.
+ Loaded by the homepage and by intro-wbtm/: a change here shows on both. Colours: brand/brand.md. */
+/* ── Card animations: small drawn loops, 9 s, almost no text ── */
+.card-anim { --line: #C9C9C4; --ink: #5C5C5C; --box: #FFFFFF; margin: 18px 0 6px; border-radius: 6px; background: var(--snow); border: 1px solid #ECECE8; }
+html.dark .card-anim { --line: #4A4A4A; --ink: #B5B5B5; --box: #1E1E1E; background: #141414; border-color: #2C2C2C; }
+.card-anim svg { display: block; width: 100%; height: auto; }
+.card-anim * { transform-box: fill-box; transform-origin: center; }
+.ca-box { fill: var(--box); stroke: var(--line); stroke-width: 1.2; }
+.ca-line { fill: none; stroke: var(--line); stroke-width: 1.4; }
+.ca-txt { fill: var(--ink); font: 600 10.5px var(--body); }
+.ca-small { font-size: 8.5px; }
+.ca-amber-s { stroke: #F5A623; }
+.ca-fill-amber { fill: #F5A623; }
+.ca-fill-line { fill: var(--line); }
+.card-anim .ca-pick, .card-anim .pap-deck, .card-anim .pap-lang, .card-anim .pap-link, .card-anim .pap-eye,
+.card-anim [class*="pap-v"], .card-anim [class*="pap-l"], .card-anim .oa-mid, .card-anim .oa-wire,
+.card-anim [class*="oa-r"], .card-anim .au-dot, .card-anim .au-tick { animation: 9s ease-in-out infinite both; }
+/* Put-A-Presentation */
+.ca-pick { fill: var(--box); stroke: #F5A623; stroke-width: 1.4; animation-name: ca-fly !important; }
+@keyframes ca-fly { 0%,6% { opacity: 0; transform: none; } 9% { opacity: 1; transform: none; } 22% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 26%,100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+.pap-deck { animation-name: pap-deck !important; }
+@keyframes pap-deck { 0%,20% { opacity: 0; transform: scale(.85); } 27%,93% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.pap-lang { animation-name: ca-in-32 !important; }
+.pap-l1 { animation-name: pap-l1 !important; } .pap-l2 { animation-name: pap-l2 !important; } .pap-l3 { animation-name: pap-l3 !important; }
+@keyframes pap-l1 { 0%,32% { opacity: 0; } 35%,42% { opacity: 1; } 45%,100% { opacity: 0; } }
+@keyframes pap-l2 { 0%,42% { opacity: 0; } 45%,52% { opacity: 1; } 55%,100% { opacity: 0; } }
+@keyframes pap-l3 { 0%,52% { opacity: 0; } 55%,93% { opacity: 1; } 100% { opacity: 0; } }
+.pap-link { animation-name: ca-in-58 !important; }
+.pap-eye { animation-name: ca-in-66 !important; }
+.pap-v1 { animation-name: ca-in-70 !important; } .pap-v2 { animation-name: ca-in-75 !important; } .pap-v3 { animation-name: ca-in-80 !important; }
+@keyframes ca-in-32 { 0%,30% { opacity: 0; } 34%,93% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ca-in-58 { 0%,56% { opacity: 0; transform: translateX(-6px); } 61%,93% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ca-in-66 { 0%,64% { opacity: 0; } 68%,93% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ca-in-70 { 0%,69% { opacity: 0; transform: scale(0); } 72%,93% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ca-in-75 { 0%,74% { opacity: 0; transform: scale(0); } 77%,93% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ca-in-80 { 0%,79% { opacity: 0; transform: scale(0); } 82%,93% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+/* One Assistant per Role: the AI chip in use cycles; the WBTM layer drops on top; roles light up in turn */
+.oa-c1 { animation: oa-c1 9s infinite; } .oa-c2 { animation: oa-c2 9s infinite; } .oa-c3 { animation: oa-c3 9s infinite; }
+@keyframes oa-c1 { 0%,30% { stroke: #F5A623; } 33%,100% { stroke: var(--line); } }
+@keyframes oa-c2 { 0%,32% { stroke: var(--line); } 34%,63% { stroke: #F5A623; } 66%,100% { stroke: var(--line); } }
+@keyframes oa-c3 { 0%,65% { stroke: var(--line); } 67%,98% { stroke: #F5A623; } 100% { stroke: var(--line); } }
+.oa-mid { animation-name: oa-mid !important; }
+@keyframes oa-mid { 0%,8% { opacity: 0; transform: translateY(-22px); } 20%,93% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.oa-wire { animation-name: ca-in-32 !important; }
+.oa-r1 { animation-name: oa-r1 !important; } .oa-r2 { animation-name: oa-r2 !important; } .oa-r3 { animation-name: oa-r3 !important; }
+@keyframes oa-r1 { 0%,34% { opacity: 0; transform: translateY(6px); } 40%,93% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes oa-r2 { 0%,44% { opacity: 0; transform: translateY(6px); } 50%,93% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes oa-r3 { 0%,54% { opacity: 0; transform: translateY(6px); } 60%,93% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.oa-r1 .oa-ring, .oa-r2 .oa-ring, .oa-r3 .oa-ring { stroke-width: 1.6; }
+.oa-r1 .oa-ring { animation: oa-glow1 9s infinite; } .oa-r2 .oa-ring { animation: oa-glow2 9s infinite; } .oa-r3 .oa-ring { animation: oa-glow3 9s infinite; }
+@keyframes oa-glow1 { 0%,62% { stroke: var(--line); } 65%,72% { stroke: #F5A623; } 75%,100% { stroke: var(--line); } }
+@keyframes oa-glow2 { 0%,72% { stroke: var(--line); } 75%,82% { stroke: #F5A623; } 85%,100% { stroke: var(--line); } }
+@keyframes oa-glow3 { 0%,82% { stroke: var(--line); } 85%,93% { stroke: #F5A623; } 96%,100% { stroke: var(--line); } }
+/* Automations & AI agents: work travels CRM → agent → Email, then Sheets → agent → Calendar */
+.au-d1 { animation-name: au-d1 !important; } .au-d2 { animation-name: au-d2 !important; } .au-d3 { animation-name: au-d3 !important; } .au-d4 { animation-name: au-d4 !important; }
+@keyframes au-d1 { 0%,4% { opacity: 0; transform: none; } 6% { opacity: 1; transform: none; } 22% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 24%,100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes au-d2 { 0%,26% { opacity: 0; transform: none; } 28% { opacity: 1; transform: none; } 44% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 46%,100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes au-d3 { 0%,50% { opacity: 0; transform: none; } 52% { opacity: 1; transform: none; } 66% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 68%,100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes au-d4 { 0%,70% { opacity: 0; transform: none; } 72% { opacity: 1; transform: none; } 86% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 88%,100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+.au-t1 { animation-name: au-t1 !important; } .au-t2 { animation-name: au-t2 !important; }
+@keyframes au-t1 { 0%,44% { opacity: 0; transform: scale(.4); } 48%,94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes au-t2 { 0%,86% { opacity: 0; transform: scale(.4); } 89%,94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.au-eyes { animation: au-eyes 9s infinite; }
+@keyframes au-eyes { 0%,20%,30%,64%,74%,100% { filter: none; } 24%,68% { filter: drop-shadow(0 0 4px #F5A623); } }
+/* Hero: what we do — many companies → WBTM does the work → meetings in your calendar (10 s loop) */
+.hero-anim { --line: #C9C9C4; --ink: #5C5C5C; --box: #FFFFFF; }
+html.dark .hero-anim { --line: #4A4A4A; --ink: #B5B5B5; --box: #1E1E1E; }
+.hero-anim svg { display: block; width: 100%; height: auto; }
+.hero-anim * { transform-box: fill-box; transform-origin: center; }
+.hero-anim .ha-lbl { fill: var(--ink); font: 600 12.5px var(--body); }
+.hero-anim .ha-t, .hero-anim .ha-tp, .hero-anim .ha-fly, .hero-anim .ha-env, .hero-anim .ha-slot, .hero-anim .ha-eyes { animation: 10s ease-in-out infinite both; }
+.hero-anim .ha-t { animation-name: ha-tile-dim; }
+.hero-anim .ha-tp { animation-name: ha-tile-pick; }
+.hero-anim .ha-fly { animation-name: ha-fly; }
+.hero-anim .ha-env { animation-name: ha-env; }
+.hero-anim .ha-eyes { animation-name: ha-eyes; }
+@keyframes ha-tile-dim { 0% { opacity: 0; transform: scale(.6); } 7%,24% { opacity: 1; transform: none; } 30%,92% { opacity: .22; transform: none; } 100% { opacity: 0; } }
+@keyframes ha-tile-pick { 0% { opacity: 0; transform: scale(.6); stroke: var(--line); } 7%,22% { opacity: 1; transform: none; stroke: var(--line); stroke-width: 1.2; } 27%,92% { opacity: 1; transform: none; stroke: #F5A623; stroke-width: 2.4; } 100% { opacity: 0; } }
+@keyframes ha-fly { 0%,29% { opacity: 0; transform: none; } 31% { opacity: 1; transform: none; } 41% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 43%,100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+@keyframes ha-eyes { 0%,40%,56%,100% { filter: none; } 46%,50% { filter: drop-shadow(0 0 5px #F5A623); } }
+@keyframes ha-env { 0%,47% { opacity: 0; transform: none; } 49% { opacity: 1; transform: none; } 60% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(.8); } 62%,100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.8); } }
+@keyframes ha-slot1 { 0%,60% { fill: var(--box); } 62%,93% { fill: #F5A623; } 100% { fill: var(--box); } }
+@keyframes ha-slot2 { 0%,65% { fill: var(--box); } 67%,93% { fill: #F5A623; } 100% { fill: var(--box); } }
+@keyframes ha-slot3 { 0%,70% { fill: var(--box); } 72%,93% { fill: #F5A623; } 100% { fill: var(--box); } }
+/* ── The road (How we work) and the two lanes (Why WBTM) ── */
+/* --d-under is the colour behind the drawing; a page sets it when its section is not white or black */
+:root { --d-mute: #5C5C5C; --d-hot: #A35F00; --d-under: #FFFFFF; --d-dash: #DADAD5; }
+html.dark { --d-mute: #A8A8A8; --d-hot: #F5A623; --d-under: #0A0A0A; --d-dash: #3A3A3A; }
+.road { --line: #C9C9C4; --ink: #5C5C5C; --box: #FFFFFF; position: relative; }
+html.dark .road { --line: #4A4A4A; --ink: #B5B5B5; --box: #1E1E1E; }
+.road svg { display: block; width: 100%; height: auto; }
+.road .tall { display: none; }
+.r-way { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; }
+.r-go { fill: none; stroke: #F5A623; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; animation: r-go 1.2s linear both; }
+@keyframes r-go { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } 100% { stroke-dashoffset: 0; } }
+.r-node { fill: var(--box); stroke: var(--line); stroke-width: 3; }
+.r-txt { fill: var(--ink); font: 600 14px var(--body); }
+.r-in { transform-box: fill-box; transform-origin: center bottom; animation: r-in .5s cubic-bezier(.16,1,.3,1) both; }
+@keyframes r-in { from { opacity: 0; transform: translateY(10px) scale(.9); } }
+.r-bar { transform-box: fill-box; transform-origin: center bottom; animation: r-bar .5s ease-out both; }
+@keyframes r-bar { from { transform: scaleY(0); } }
+.stops { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+.stop b { font: 800 14px var(--head); color: var(--d-hot); }
+.stop h3 { font-size: 24px; margin: 2px 0 6px; }
+.stop p { max-width: 280px; margin: 0 auto; color: var(--d-mute); font-size: 16px; line-height: 1.5; }
+
+.lane { display: grid; grid-template-columns: 190px minmax(0, 1fr); align-items: center; gap: 20px; border-radius: 10px; text-align: left; }
+.lane h3 { font-size: 21px; }
+.lane ol { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; align-items: end; }
+.lane li { text-align: center; padding: 0 6px; font-size: 15px; line-height: 1.35; }
+.lane li b { display: block; font: 800 19px/1.15 var(--head); }
+.rail { position: relative; }
+.rail i { position: absolute; display: block; }
+.rail .n { z-index: 1; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; top: 24px; }
+.rail .n:nth-of-type(1) { left: 16.667%; } .rail .n:nth-of-type(2) { left: 50%; } .rail .n:nth-of-type(3) { left: 83.333%; }
+.lane.hire { padding: 18px 28px 14px; border: 2px dashed var(--d-dash); color: var(--d-mute); margin-bottom: 16px; }
+.lane.hire h3 { color: var(--d-mute); }
+.lane.hire .rail { height: 78px; }
+.lane.hire .loop { left: 16.667%; right: 16.667%; top: 24px; height: 40px; border: 3px solid #C9C9C4; border-top-width: 4px; border-radius: 6px 6px 18px 18px; margin-top: -2px; }
+html.dark .lane.hire .loop { border-color: #4A4A4A; }
+.lane.hire .n { background: var(--d-under); border: 3px solid #8A8A86; }
+.lane.hire .again { position: absolute; left: 50%; top: 53px; transform: translateX(-50%); padding: 0 10px; background: var(--d-under); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.lane.hire .dot-go { z-index: 2; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #8A8A86; top: 24px; left: 16.667%; animation: hire 6s linear infinite; }
+@keyframes hire { 0%,4% { left: 16.667%; top: 24px; } 24%,28% { left: 50%; top: 24px; } 48%,54% { left: 83.333%; top: 24px; } 60% { left: 83.333%; top: 61px; } 94% { left: 16.667%; top: 61px; } 100% { left: 16.667%; top: 24px; } }
+.lane.us { padding: 26px 28px 20px; background: #0A0A0A; color: #BBBBBB; }
+html.dark .lane.us { background: #1E1E1E; }
+.lane.us h3 { color: #F5A623; font-size: 26px; } .lane.us li b { color: #FFFFFF; font-size: 22px; }
+.lane.us .rail { height: 62px; margin-top: 6px; }
+.lane.us .way, .lane.us .fill { left: 16.667%; right: 16.667%; top: 30px; height: 5px; border-radius: 3px; background: #3A3A3A; }
+.lane.us .fill { background: #F5A623; transform-origin: left; animation: us-fill 8s ease-in-out infinite; }
+.lane.us .n { top: 32px; background: #0A0A0A; border: 3px solid #F5A623; }
+.rail svg { position: absolute; display: block; }
+.lane.us .cal { z-index: 2; width: 54px; height: 54px; left: 83.333%; top: 5px; margin-left: -27px; }
+.lane.us .tile { z-index: 2; width: 46px; height: 46px; left: 16.667%; top: 9px; margin-left: -23px; animation: us-go 8s ease-in-out infinite; }
+@keyframes us-go { 0%,10% { left: 16.667%; opacity: 1; } 30%,42% { left: 50%; } 62% { left: calc(83.333% - 56px); opacity: 1; } 95% { left: calc(83.333% - 56px); opacity: 1; } 98% { left: calc(83.333% - 56px); opacity: 0; } 99% { left: 16.667%; opacity: 0; } 100% { left: 16.667%; opacity: 1; } }
+@keyframes us-fill { 0%,10% { transform: scaleX(0); } 30%,42% { transform: scaleX(.5); } 62%,95% { transform: none; opacity: 1; } 98% { transform: none; opacity: 0; } 99%,100% { transform: scaleX(0); opacity: 0; } }
+.lane.us .m { animation: 8s linear infinite both; } .lane.us .m1 { animation-name: m1; } .lane.us .m2 { animation-name: m2; } .lane.us .m3 { animation-name: m3; }
+@keyframes m1 { 0%,62% { opacity: 0; } 65%,95% { opacity: 1; } 99%,100% { opacity: 0; } }
+@keyframes m2 { 0%,70% { opacity: 0; } 73%,95% { opacity: 1; } 99%,100% { opacity: 0; } }
+@keyframes m3 { 0%,78% { opacity: 0; } 81%,95% { opacity: 1; } 99%,100% { opacity: 0; } }
+@media (max-width: 860px) {
+  .road .wide { display: none; }
+  .road .tall { display: block; position: absolute; left: 0; top: 0; width: 120px; height: 430px; }
+  .stops { grid-template-columns: 1fr; grid-template-rows: 130px 130px 170px; gap: 0; padding-left: 136px; text-align: left; max-width: 460px; margin: 0 auto; }
+  .road { max-width: 460px; margin: 0 auto; }
+  .stop { align-self: center; } .stop p { margin: 0; font-size: 15px; }
+  .stop h3 { font-size: 21px; margin-bottom: 2px; }
+  .lane { grid-template-columns: minmax(0, 1fr); gap: 12px; text-align: center; }
+  .lane.hire { padding: 12px 8px 4px; margin-bottom: 12px; } .lane.us { padding: 16px 8px 10px; }
+  .lane h3 { font-size: 18px; } .lane.us h3 { font-size: 22px; }
+  .lane li { font-size: 13px; padding: 0 4px; } .lane li b, .lane.us li b { font-size: 16px; }
+}
+.road:not(.play) :is(.r-go, .r-in, .r-bar, .r-dot) { animation: none !important; opacity: 0; } /* waits until it is in view */
+.lane-note { margin-top: 20px; font-size: 16px; color: var(--d-mute); text-align: center; }
+@media (max-width: 860px) { .lane-note { margin-top: 12px; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim * { animation: none !important; }
+  .hero-anim .ha-fly, .hero-anim .ha-env { opacity: 0; }
+  .card-anim * { animation: none !important; }
+  .card-anim .ca-pick, .card-anim .au-dot, .card-anim .pap-l2, .card-anim .pap-l3 { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r-go, .r-in, .r-bar, .lane * { animation: none !important; }
+  .r-dot, .lane.hire .dot-go { display: none; }
+  .lane.us .tile { left: calc(83.333% - 56px); }
+}
